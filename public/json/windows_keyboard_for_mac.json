@@ -1683,82 +1683,6 @@
         {
           "type": "basic",
           "from": {
-            "key_code": "e",
-            "modifiers": {
-              "mandatory": [
-                "control"
-              ],
-              "optional": [
-                "caps_lock"
-              ]
-            }
-          },
-          "to": [
-            {
-              "key_code": "e",
-              "modifiers": [
-                "left_control"
-              ]
-            }
-          ],
-          "conditions": [
-            {
-              "type": "frontmost_application_if",
-              "bundle_identifiers": [
-                "^com\\.microsoft\\.VSCode$",
-                "^com\\.microsoft\\.VSCodeInsiders$",
-                "^com\\.vscodium$"
-              ]
-            },
-            {
-              "type": "variable_if",
-              "name": "accessibility.focused_ui_element.role_string",
-              "value": "AXTextField"
-            }
-          ],
-          "description": "VS Code: Windows shortcut."
-        },
-        {
-          "type": "basic",
-          "from": {
-            "key_code": "g",
-            "modifiers": {
-              "mandatory": [
-                "control"
-              ],
-              "optional": [
-                "caps_lock"
-              ]
-            }
-          },
-          "to": [
-            {
-              "key_code": "g",
-              "modifiers": [
-                "left_control"
-              ]
-            }
-          ],
-          "conditions": [
-            {
-              "type": "frontmost_application_if",
-              "bundle_identifiers": [
-                "^com\\.microsoft\\.VSCode$",
-                "^com\\.microsoft\\.VSCodeInsiders$",
-                "^com\\.vscodium$"
-              ]
-            },
-            {
-              "type": "variable_if",
-              "name": "accessibility.focused_ui_element.role_string",
-              "value": "AXTextField"
-            }
-          ],
-          "description": "VS Code: Windows shortcut."
-        },
-        {
-          "type": "basic",
-          "from": {
             "key_code": "h",
             "modifiers": {
               "mandatory": [
@@ -1962,82 +1886,6 @@
           "to": [
             {
               "key_code": "o",
-              "modifiers": [
-                "left_control"
-              ]
-            }
-          ],
-          "conditions": [
-            {
-              "type": "frontmost_application_if",
-              "bundle_identifiers": [
-                "^com\\.microsoft\\.VSCode$",
-                "^com\\.microsoft\\.VSCodeInsiders$",
-                "^com\\.vscodium$"
-              ]
-            },
-            {
-              "type": "variable_if",
-              "name": "accessibility.focused_ui_element.role_string",
-              "value": "AXTextField"
-            }
-          ],
-          "description": "VS Code: Windows shortcut."
-        },
-        {
-          "type": "basic",
-          "from": {
-            "key_code": "q",
-            "modifiers": {
-              "mandatory": [
-                "control"
-              ],
-              "optional": [
-                "caps_lock"
-              ]
-            }
-          },
-          "to": [
-            {
-              "key_code": "q",
-              "modifiers": [
-                "left_control"
-              ]
-            }
-          ],
-          "conditions": [
-            {
-              "type": "frontmost_application_if",
-              "bundle_identifiers": [
-                "^com\\.microsoft\\.VSCode$",
-                "^com\\.microsoft\\.VSCodeInsiders$",
-                "^com\\.vscodium$"
-              ]
-            },
-            {
-              "type": "variable_if",
-              "name": "accessibility.focused_ui_element.role_string",
-              "value": "AXTextField"
-            }
-          ],
-          "description": "VS Code: Windows shortcut."
-        },
-        {
-          "type": "basic",
-          "from": {
-            "key_code": "r",
-            "modifiers": {
-              "mandatory": [
-                "control"
-              ],
-              "optional": [
-                "caps_lock"
-              ]
-            }
-          },
-          "to": [
-            {
-              "key_code": "r",
               "modifiers": [
                 "left_control"
               ]
@@ -2387,7 +2235,7 @@
             {
               "set_variable": {
                 "name": "windows_keyboard_for_mac_vscode_chord",
-                "value": 1
+                "expression": "system.now.milliseconds"
               }
             }
           ],
@@ -2406,33 +2254,12 @@
               "value": "AXTextField"
             }
           ],
-          "description": "VS Code: first stroke of a Ctrl+K chord.",
-          "to_delayed_action": {
-            "to_if_invoked": [
-              {
-                "set_variable": {
-                  "name": "windows_keyboard_for_mac_vscode_chord",
-                  "value": 0
-                }
-              }
-            ],
-            "to_if_canceled": [
-              {
-                "set_variable": {
-                  "name": "windows_keyboard_for_mac_vscode_chord",
-                  "value": 0
-                }
-              }
-            ]
-          },
-          "parameters": {
-            "basic.to_delayed_action_delay_milliseconds": 3000
-          }
+          "description": "VS Code: first stroke of a Ctrl+K chord."
         },
         {
           "type": "basic",
           "from": {
-            "key_code": "r",
+            "key_code": "a",
             "modifiers": {
               "mandatory": [
                 "control"
@@ -2444,7 +2271,7 @@
           },
           "to": [
             {
-              "key_code": "r",
+              "key_code": "a",
               "modifiers": [
                 "left_command"
               ]
@@ -2471,9 +2298,8 @@
               "value": "AXTextField"
             },
             {
-              "type": "variable_if",
-              "name": "windows_keyboard_for_mac_vscode_chord",
-              "value": 1
+              "type": "expression_if",
+              "expression": "system.now.milliseconds - windows_keyboard_for_mac_vscode_chord < 5000"
             }
           ],
           "description": "VS Code: second stroke of a Ctrl+K chord."
@@ -2481,7 +2307,7 @@
         {
           "type": "basic",
           "from": {
-            "key_code": "q",
+            "key_code": "b",
             "modifiers": {
               "mandatory": [
                 "control"
@@ -2493,7 +2319,7 @@
           },
           "to": [
             {
-              "key_code": "q",
+              "key_code": "b",
               "modifiers": [
                 "left_command"
               ]
@@ -2520,9 +2346,392 @@
               "value": "AXTextField"
             },
             {
-              "type": "variable_if",
-              "name": "windows_keyboard_for_mac_vscode_chord",
-              "value": 1
+              "type": "expression_if",
+              "expression": "system.now.milliseconds - windows_keyboard_for_mac_vscode_chord < 5000"
+            }
+          ],
+          "description": "VS Code: second stroke of a Ctrl+K chord."
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "c",
+            "modifiers": {
+              "mandatory": [
+                "control"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "c",
+              "modifiers": [
+                "left_command"
+              ]
+            },
+            {
+              "set_variable": {
+                "name": "windows_keyboard_for_mac_vscode_chord",
+                "value": 0
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^com\\.microsoft\\.VSCode$",
+                "^com\\.microsoft\\.VSCodeInsiders$",
+                "^com\\.vscodium$"
+              ]
+            },
+            {
+              "type": "variable_unless",
+              "name": "accessibility.focused_ui_element.role_string",
+              "value": "AXTextField"
+            },
+            {
+              "type": "expression_if",
+              "expression": "system.now.milliseconds - windows_keyboard_for_mac_vscode_chord < 5000"
+            }
+          ],
+          "description": "VS Code: second stroke of a Ctrl+K chord."
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "d",
+            "modifiers": {
+              "mandatory": [
+                "control"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "d",
+              "modifiers": [
+                "left_command"
+              ]
+            },
+            {
+              "set_variable": {
+                "name": "windows_keyboard_for_mac_vscode_chord",
+                "value": 0
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^com\\.microsoft\\.VSCode$",
+                "^com\\.microsoft\\.VSCodeInsiders$",
+                "^com\\.vscodium$"
+              ]
+            },
+            {
+              "type": "variable_unless",
+              "name": "accessibility.focused_ui_element.role_string",
+              "value": "AXTextField"
+            },
+            {
+              "type": "expression_if",
+              "expression": "system.now.milliseconds - windows_keyboard_for_mac_vscode_chord < 5000"
+            }
+          ],
+          "description": "VS Code: second stroke of a Ctrl+K chord."
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "e",
+            "modifiers": {
+              "mandatory": [
+                "control"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "e",
+              "modifiers": [
+                "left_command"
+              ]
+            },
+            {
+              "set_variable": {
+                "name": "windows_keyboard_for_mac_vscode_chord",
+                "value": 0
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^com\\.microsoft\\.VSCode$",
+                "^com\\.microsoft\\.VSCodeInsiders$",
+                "^com\\.vscodium$"
+              ]
+            },
+            {
+              "type": "variable_unless",
+              "name": "accessibility.focused_ui_element.role_string",
+              "value": "AXTextField"
+            },
+            {
+              "type": "expression_if",
+              "expression": "system.now.milliseconds - windows_keyboard_for_mac_vscode_chord < 5000"
+            }
+          ],
+          "description": "VS Code: second stroke of a Ctrl+K chord."
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "f",
+            "modifiers": {
+              "mandatory": [
+                "control"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "f",
+              "modifiers": [
+                "left_command"
+              ]
+            },
+            {
+              "set_variable": {
+                "name": "windows_keyboard_for_mac_vscode_chord",
+                "value": 0
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^com\\.microsoft\\.VSCode$",
+                "^com\\.microsoft\\.VSCodeInsiders$",
+                "^com\\.vscodium$"
+              ]
+            },
+            {
+              "type": "variable_unless",
+              "name": "accessibility.focused_ui_element.role_string",
+              "value": "AXTextField"
+            },
+            {
+              "type": "expression_if",
+              "expression": "system.now.milliseconds - windows_keyboard_for_mac_vscode_chord < 5000"
+            }
+          ],
+          "description": "VS Code: second stroke of a Ctrl+K chord."
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "i",
+            "modifiers": {
+              "mandatory": [
+                "control"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "i",
+              "modifiers": [
+                "left_command"
+              ]
+            },
+            {
+              "set_variable": {
+                "name": "windows_keyboard_for_mac_vscode_chord",
+                "value": 0
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^com\\.microsoft\\.VSCode$",
+                "^com\\.microsoft\\.VSCodeInsiders$",
+                "^com\\.vscodium$"
+              ]
+            },
+            {
+              "type": "variable_unless",
+              "name": "accessibility.focused_ui_element.role_string",
+              "value": "AXTextField"
+            },
+            {
+              "type": "expression_if",
+              "expression": "system.now.milliseconds - windows_keyboard_for_mac_vscode_chord < 5000"
+            }
+          ],
+          "description": "VS Code: second stroke of a Ctrl+K chord."
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "j",
+            "modifiers": {
+              "mandatory": [
+                "control"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "j",
+              "modifiers": [
+                "left_command"
+              ]
+            },
+            {
+              "set_variable": {
+                "name": "windows_keyboard_for_mac_vscode_chord",
+                "value": 0
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^com\\.microsoft\\.VSCode$",
+                "^com\\.microsoft\\.VSCodeInsiders$",
+                "^com\\.vscodium$"
+              ]
+            },
+            {
+              "type": "variable_unless",
+              "name": "accessibility.focused_ui_element.role_string",
+              "value": "AXTextField"
+            },
+            {
+              "type": "expression_if",
+              "expression": "system.now.milliseconds - windows_keyboard_for_mac_vscode_chord < 5000"
+            }
+          ],
+          "description": "VS Code: second stroke of a Ctrl+K chord."
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "k",
+            "modifiers": {
+              "mandatory": [
+                "control"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "k",
+              "modifiers": [
+                "left_command"
+              ]
+            },
+            {
+              "set_variable": {
+                "name": "windows_keyboard_for_mac_vscode_chord",
+                "value": 0
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^com\\.microsoft\\.VSCode$",
+                "^com\\.microsoft\\.VSCodeInsiders$",
+                "^com\\.vscodium$"
+              ]
+            },
+            {
+              "type": "variable_unless",
+              "name": "accessibility.focused_ui_element.role_string",
+              "value": "AXTextField"
+            },
+            {
+              "type": "expression_if",
+              "expression": "system.now.milliseconds - windows_keyboard_for_mac_vscode_chord < 5000"
+            }
+          ],
+          "description": "VS Code: second stroke of a Ctrl+K chord."
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "l",
+            "modifiers": {
+              "mandatory": [
+                "control"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "l",
+              "modifiers": [
+                "left_command"
+              ]
+            },
+            {
+              "set_variable": {
+                "name": "windows_keyboard_for_mac_vscode_chord",
+                "value": 0
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^com\\.microsoft\\.VSCode$",
+                "^com\\.microsoft\\.VSCodeInsiders$",
+                "^com\\.vscodium$"
+              ]
+            },
+            {
+              "type": "variable_unless",
+              "name": "accessibility.focused_ui_element.role_string",
+              "value": "AXTextField"
+            },
+            {
+              "type": "expression_if",
+              "expression": "system.now.milliseconds - windows_keyboard_for_mac_vscode_chord < 5000"
             }
           ],
           "description": "VS Code: second stroke of a Ctrl+K chord."
@@ -2569,9 +2778,968 @@
               "value": "AXTextField"
             },
             {
-              "type": "variable_if",
-              "name": "windows_keyboard_for_mac_vscode_chord",
-              "value": 1
+              "type": "expression_if",
+              "expression": "system.now.milliseconds - windows_keyboard_for_mac_vscode_chord < 5000"
+            }
+          ],
+          "description": "VS Code: second stroke of a Ctrl+K chord."
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "n",
+            "modifiers": {
+              "mandatory": [
+                "control"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "n",
+              "modifiers": [
+                "left_command"
+              ]
+            },
+            {
+              "set_variable": {
+                "name": "windows_keyboard_for_mac_vscode_chord",
+                "value": 0
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^com\\.microsoft\\.VSCode$",
+                "^com\\.microsoft\\.VSCodeInsiders$",
+                "^com\\.vscodium$"
+              ]
+            },
+            {
+              "type": "variable_unless",
+              "name": "accessibility.focused_ui_element.role_string",
+              "value": "AXTextField"
+            },
+            {
+              "type": "expression_if",
+              "expression": "system.now.milliseconds - windows_keyboard_for_mac_vscode_chord < 5000"
+            }
+          ],
+          "description": "VS Code: second stroke of a Ctrl+K chord."
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "o",
+            "modifiers": {
+              "mandatory": [
+                "control"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "o",
+              "modifiers": [
+                "left_command"
+              ]
+            },
+            {
+              "set_variable": {
+                "name": "windows_keyboard_for_mac_vscode_chord",
+                "value": 0
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^com\\.microsoft\\.VSCode$",
+                "^com\\.microsoft\\.VSCodeInsiders$",
+                "^com\\.vscodium$"
+              ]
+            },
+            {
+              "type": "variable_unless",
+              "name": "accessibility.focused_ui_element.role_string",
+              "value": "AXTextField"
+            },
+            {
+              "type": "expression_if",
+              "expression": "system.now.milliseconds - windows_keyboard_for_mac_vscode_chord < 5000"
+            }
+          ],
+          "description": "VS Code: second stroke of a Ctrl+K chord."
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "p",
+            "modifiers": {
+              "mandatory": [
+                "control"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "p",
+              "modifiers": [
+                "left_command"
+              ]
+            },
+            {
+              "set_variable": {
+                "name": "windows_keyboard_for_mac_vscode_chord",
+                "value": 0
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^com\\.microsoft\\.VSCode$",
+                "^com\\.microsoft\\.VSCodeInsiders$",
+                "^com\\.vscodium$"
+              ]
+            },
+            {
+              "type": "variable_unless",
+              "name": "accessibility.focused_ui_element.role_string",
+              "value": "AXTextField"
+            },
+            {
+              "type": "expression_if",
+              "expression": "system.now.milliseconds - windows_keyboard_for_mac_vscode_chord < 5000"
+            }
+          ],
+          "description": "VS Code: second stroke of a Ctrl+K chord."
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "q",
+            "modifiers": {
+              "mandatory": [
+                "control"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "q",
+              "modifiers": [
+                "left_command"
+              ]
+            },
+            {
+              "set_variable": {
+                "name": "windows_keyboard_for_mac_vscode_chord",
+                "value": 0
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^com\\.microsoft\\.VSCode$",
+                "^com\\.microsoft\\.VSCodeInsiders$",
+                "^com\\.vscodium$"
+              ]
+            },
+            {
+              "type": "variable_unless",
+              "name": "accessibility.focused_ui_element.role_string",
+              "value": "AXTextField"
+            },
+            {
+              "type": "expression_if",
+              "expression": "system.now.milliseconds - windows_keyboard_for_mac_vscode_chord < 5000"
+            }
+          ],
+          "description": "VS Code: second stroke of a Ctrl+K chord."
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "r",
+            "modifiers": {
+              "mandatory": [
+                "control"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "r",
+              "modifiers": [
+                "left_command"
+              ]
+            },
+            {
+              "set_variable": {
+                "name": "windows_keyboard_for_mac_vscode_chord",
+                "value": 0
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^com\\.microsoft\\.VSCode$",
+                "^com\\.microsoft\\.VSCodeInsiders$",
+                "^com\\.vscodium$"
+              ]
+            },
+            {
+              "type": "variable_unless",
+              "name": "accessibility.focused_ui_element.role_string",
+              "value": "AXTextField"
+            },
+            {
+              "type": "expression_if",
+              "expression": "system.now.milliseconds - windows_keyboard_for_mac_vscode_chord < 5000"
+            }
+          ],
+          "description": "VS Code: second stroke of a Ctrl+K chord."
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "s",
+            "modifiers": {
+              "mandatory": [
+                "control"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "s",
+              "modifiers": [
+                "left_command"
+              ]
+            },
+            {
+              "set_variable": {
+                "name": "windows_keyboard_for_mac_vscode_chord",
+                "value": 0
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^com\\.microsoft\\.VSCode$",
+                "^com\\.microsoft\\.VSCodeInsiders$",
+                "^com\\.vscodium$"
+              ]
+            },
+            {
+              "type": "variable_unless",
+              "name": "accessibility.focused_ui_element.role_string",
+              "value": "AXTextField"
+            },
+            {
+              "type": "expression_if",
+              "expression": "system.now.milliseconds - windows_keyboard_for_mac_vscode_chord < 5000"
+            }
+          ],
+          "description": "VS Code: second stroke of a Ctrl+K chord."
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "t",
+            "modifiers": {
+              "mandatory": [
+                "control"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "t",
+              "modifiers": [
+                "left_command"
+              ]
+            },
+            {
+              "set_variable": {
+                "name": "windows_keyboard_for_mac_vscode_chord",
+                "value": 0
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^com\\.microsoft\\.VSCode$",
+                "^com\\.microsoft\\.VSCodeInsiders$",
+                "^com\\.vscodium$"
+              ]
+            },
+            {
+              "type": "variable_unless",
+              "name": "accessibility.focused_ui_element.role_string",
+              "value": "AXTextField"
+            },
+            {
+              "type": "expression_if",
+              "expression": "system.now.milliseconds - windows_keyboard_for_mac_vscode_chord < 5000"
+            }
+          ],
+          "description": "VS Code: second stroke of a Ctrl+K chord."
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "u",
+            "modifiers": {
+              "mandatory": [
+                "control"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "u",
+              "modifiers": [
+                "left_command"
+              ]
+            },
+            {
+              "set_variable": {
+                "name": "windows_keyboard_for_mac_vscode_chord",
+                "value": 0
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^com\\.microsoft\\.VSCode$",
+                "^com\\.microsoft\\.VSCodeInsiders$",
+                "^com\\.vscodium$"
+              ]
+            },
+            {
+              "type": "variable_unless",
+              "name": "accessibility.focused_ui_element.role_string",
+              "value": "AXTextField"
+            },
+            {
+              "type": "expression_if",
+              "expression": "system.now.milliseconds - windows_keyboard_for_mac_vscode_chord < 5000"
+            }
+          ],
+          "description": "VS Code: second stroke of a Ctrl+K chord."
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "w",
+            "modifiers": {
+              "mandatory": [
+                "control"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "w",
+              "modifiers": [
+                "left_command"
+              ]
+            },
+            {
+              "set_variable": {
+                "name": "windows_keyboard_for_mac_vscode_chord",
+                "value": 0
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^com\\.microsoft\\.VSCode$",
+                "^com\\.microsoft\\.VSCodeInsiders$",
+                "^com\\.vscodium$"
+              ]
+            },
+            {
+              "type": "variable_unless",
+              "name": "accessibility.focused_ui_element.role_string",
+              "value": "AXTextField"
+            },
+            {
+              "type": "expression_if",
+              "expression": "system.now.milliseconds - windows_keyboard_for_mac_vscode_chord < 5000"
+            }
+          ],
+          "description": "VS Code: second stroke of a Ctrl+K chord."
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "x",
+            "modifiers": {
+              "mandatory": [
+                "control"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "x",
+              "modifiers": [
+                "left_command"
+              ]
+            },
+            {
+              "set_variable": {
+                "name": "windows_keyboard_for_mac_vscode_chord",
+                "value": 0
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^com\\.microsoft\\.VSCode$",
+                "^com\\.microsoft\\.VSCodeInsiders$",
+                "^com\\.vscodium$"
+              ]
+            },
+            {
+              "type": "variable_unless",
+              "name": "accessibility.focused_ui_element.role_string",
+              "value": "AXTextField"
+            },
+            {
+              "type": "expression_if",
+              "expression": "system.now.milliseconds - windows_keyboard_for_mac_vscode_chord < 5000"
+            }
+          ],
+          "description": "VS Code: second stroke of a Ctrl+K chord."
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "0",
+            "modifiers": {
+              "mandatory": [
+                "control"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "0",
+              "modifiers": [
+                "left_command"
+              ]
+            },
+            {
+              "set_variable": {
+                "name": "windows_keyboard_for_mac_vscode_chord",
+                "value": 0
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^com\\.microsoft\\.VSCode$",
+                "^com\\.microsoft\\.VSCodeInsiders$",
+                "^com\\.vscodium$"
+              ]
+            },
+            {
+              "type": "variable_unless",
+              "name": "accessibility.focused_ui_element.role_string",
+              "value": "AXTextField"
+            },
+            {
+              "type": "expression_if",
+              "expression": "system.now.milliseconds - windows_keyboard_for_mac_vscode_chord < 5000"
+            }
+          ],
+          "description": "VS Code: second stroke of a Ctrl+K chord."
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "1",
+            "modifiers": {
+              "mandatory": [
+                "control"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "1",
+              "modifiers": [
+                "left_command"
+              ]
+            },
+            {
+              "set_variable": {
+                "name": "windows_keyboard_for_mac_vscode_chord",
+                "value": 0
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^com\\.microsoft\\.VSCode$",
+                "^com\\.microsoft\\.VSCodeInsiders$",
+                "^com\\.vscodium$"
+              ]
+            },
+            {
+              "type": "variable_unless",
+              "name": "accessibility.focused_ui_element.role_string",
+              "value": "AXTextField"
+            },
+            {
+              "type": "expression_if",
+              "expression": "system.now.milliseconds - windows_keyboard_for_mac_vscode_chord < 5000"
+            }
+          ],
+          "description": "VS Code: second stroke of a Ctrl+K chord."
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "2",
+            "modifiers": {
+              "mandatory": [
+                "control"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "2",
+              "modifiers": [
+                "left_command"
+              ]
+            },
+            {
+              "set_variable": {
+                "name": "windows_keyboard_for_mac_vscode_chord",
+                "value": 0
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^com\\.microsoft\\.VSCode$",
+                "^com\\.microsoft\\.VSCodeInsiders$",
+                "^com\\.vscodium$"
+              ]
+            },
+            {
+              "type": "variable_unless",
+              "name": "accessibility.focused_ui_element.role_string",
+              "value": "AXTextField"
+            },
+            {
+              "type": "expression_if",
+              "expression": "system.now.milliseconds - windows_keyboard_for_mac_vscode_chord < 5000"
+            }
+          ],
+          "description": "VS Code: second stroke of a Ctrl+K chord."
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "3",
+            "modifiers": {
+              "mandatory": [
+                "control"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "3",
+              "modifiers": [
+                "left_command"
+              ]
+            },
+            {
+              "set_variable": {
+                "name": "windows_keyboard_for_mac_vscode_chord",
+                "value": 0
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^com\\.microsoft\\.VSCode$",
+                "^com\\.microsoft\\.VSCodeInsiders$",
+                "^com\\.vscodium$"
+              ]
+            },
+            {
+              "type": "variable_unless",
+              "name": "accessibility.focused_ui_element.role_string",
+              "value": "AXTextField"
+            },
+            {
+              "type": "expression_if",
+              "expression": "system.now.milliseconds - windows_keyboard_for_mac_vscode_chord < 5000"
+            }
+          ],
+          "description": "VS Code: second stroke of a Ctrl+K chord."
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "4",
+            "modifiers": {
+              "mandatory": [
+                "control"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "4",
+              "modifiers": [
+                "left_command"
+              ]
+            },
+            {
+              "set_variable": {
+                "name": "windows_keyboard_for_mac_vscode_chord",
+                "value": 0
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^com\\.microsoft\\.VSCode$",
+                "^com\\.microsoft\\.VSCodeInsiders$",
+                "^com\\.vscodium$"
+              ]
+            },
+            {
+              "type": "variable_unless",
+              "name": "accessibility.focused_ui_element.role_string",
+              "value": "AXTextField"
+            },
+            {
+              "type": "expression_if",
+              "expression": "system.now.milliseconds - windows_keyboard_for_mac_vscode_chord < 5000"
+            }
+          ],
+          "description": "VS Code: second stroke of a Ctrl+K chord."
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "5",
+            "modifiers": {
+              "mandatory": [
+                "control"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "5",
+              "modifiers": [
+                "left_command"
+              ]
+            },
+            {
+              "set_variable": {
+                "name": "windows_keyboard_for_mac_vscode_chord",
+                "value": 0
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^com\\.microsoft\\.VSCode$",
+                "^com\\.microsoft\\.VSCodeInsiders$",
+                "^com\\.vscodium$"
+              ]
+            },
+            {
+              "type": "variable_unless",
+              "name": "accessibility.focused_ui_element.role_string",
+              "value": "AXTextField"
+            },
+            {
+              "type": "expression_if",
+              "expression": "system.now.milliseconds - windows_keyboard_for_mac_vscode_chord < 5000"
+            }
+          ],
+          "description": "VS Code: second stroke of a Ctrl+K chord."
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "6",
+            "modifiers": {
+              "mandatory": [
+                "control"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "6",
+              "modifiers": [
+                "left_command"
+              ]
+            },
+            {
+              "set_variable": {
+                "name": "windows_keyboard_for_mac_vscode_chord",
+                "value": 0
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^com\\.microsoft\\.VSCode$",
+                "^com\\.microsoft\\.VSCodeInsiders$",
+                "^com\\.vscodium$"
+              ]
+            },
+            {
+              "type": "variable_unless",
+              "name": "accessibility.focused_ui_element.role_string",
+              "value": "AXTextField"
+            },
+            {
+              "type": "expression_if",
+              "expression": "system.now.milliseconds - windows_keyboard_for_mac_vscode_chord < 5000"
+            }
+          ],
+          "description": "VS Code: second stroke of a Ctrl+K chord."
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "7",
+            "modifiers": {
+              "mandatory": [
+                "control"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "7",
+              "modifiers": [
+                "left_command"
+              ]
+            },
+            {
+              "set_variable": {
+                "name": "windows_keyboard_for_mac_vscode_chord",
+                "value": 0
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^com\\.microsoft\\.VSCode$",
+                "^com\\.microsoft\\.VSCodeInsiders$",
+                "^com\\.vscodium$"
+              ]
+            },
+            {
+              "type": "variable_unless",
+              "name": "accessibility.focused_ui_element.role_string",
+              "value": "AXTextField"
+            },
+            {
+              "type": "expression_if",
+              "expression": "system.now.milliseconds - windows_keyboard_for_mac_vscode_chord < 5000"
+            }
+          ],
+          "description": "VS Code: second stroke of a Ctrl+K chord."
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "8",
+            "modifiers": {
+              "mandatory": [
+                "control"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "8",
+              "modifiers": [
+                "left_command"
+              ]
+            },
+            {
+              "set_variable": {
+                "name": "windows_keyboard_for_mac_vscode_chord",
+                "value": 0
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^com\\.microsoft\\.VSCode$",
+                "^com\\.microsoft\\.VSCodeInsiders$",
+                "^com\\.vscodium$"
+              ]
+            },
+            {
+              "type": "variable_unless",
+              "name": "accessibility.focused_ui_element.role_string",
+              "value": "AXTextField"
+            },
+            {
+              "type": "expression_if",
+              "expression": "system.now.milliseconds - windows_keyboard_for_mac_vscode_chord < 5000"
+            }
+          ],
+          "description": "VS Code: second stroke of a Ctrl+K chord."
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "9",
+            "modifiers": {
+              "mandatory": [
+                "control"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "9",
+              "modifiers": [
+                "left_command"
+              ]
+            },
+            {
+              "set_variable": {
+                "name": "windows_keyboard_for_mac_vscode_chord",
+                "value": 0
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^com\\.microsoft\\.VSCode$",
+                "^com\\.microsoft\\.VSCodeInsiders$",
+                "^com\\.vscodium$"
+              ]
+            },
+            {
+              "type": "variable_unless",
+              "name": "accessibility.focused_ui_element.role_string",
+              "value": "AXTextField"
+            },
+            {
+              "type": "expression_if",
+              "expression": "system.now.milliseconds - windows_keyboard_for_mac_vscode_chord < 5000"
             }
           ],
           "description": "VS Code: second stroke of a Ctrl+K chord."
@@ -2618,9 +3786,8 @@
               "value": "AXTextField"
             },
             {
-              "type": "variable_if",
-              "name": "windows_keyboard_for_mac_vscode_chord",
-              "value": 1
+              "type": "expression_if",
+              "expression": "system.now.milliseconds - windows_keyboard_for_mac_vscode_chord < 5000"
             }
           ],
           "description": "VS Code: second stroke of a Ctrl+K chord."
@@ -2667,9 +3834,8 @@
               "value": "AXTextField"
             },
             {
-              "type": "variable_if",
-              "name": "windows_keyboard_for_mac_vscode_chord",
-              "value": 1
+              "type": "expression_if",
+              "expression": "system.now.milliseconds - windows_keyboard_for_mac_vscode_chord < 5000"
             }
           ],
           "description": "VS Code: second stroke of a Ctrl+K chord."
@@ -2716,9 +3882,8 @@
               "value": "AXTextField"
             },
             {
-              "type": "variable_if",
-              "name": "windows_keyboard_for_mac_vscode_chord",
-              "value": 1
+              "type": "expression_if",
+              "expression": "system.now.milliseconds - windows_keyboard_for_mac_vscode_chord < 5000"
             }
           ],
           "description": "VS Code: second stroke of a Ctrl+K chord."
@@ -2765,9 +3930,8 @@
               "value": "AXTextField"
             },
             {
-              "type": "variable_if",
-              "name": "windows_keyboard_for_mac_vscode_chord",
-              "value": 1
+              "type": "expression_if",
+              "expression": "system.now.milliseconds - windows_keyboard_for_mac_vscode_chord < 5000"
             }
           ],
           "description": "VS Code: second stroke of a Ctrl+K chord."
@@ -3773,6 +4937,39 @@
         {
           "type": "basic",
           "from": {
+            "key_code": "e",
+            "modifiers": {
+              "mandatory": [
+                "control"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "p",
+              "modifiers": [
+                "left_command"
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^com\\.microsoft\\.VSCode$",
+                "^com\\.microsoft\\.VSCodeInsiders$",
+                "^com\\.vscodium$"
+              ]
+            }
+          ],
+          "description": "VS Code: Windows shortcut."
+        },
+        {
+          "type": "basic",
+          "from": {
             "key_code": "h",
             "modifiers": {
               "mandatory": [
@@ -4062,252 +5259,6 @@
         {
           "type": "basic",
           "from": {
-            "key_code": "f2",
-            "modifiers": {
-              "mandatory": [
-                "control"
-              ],
-              "optional": [
-                "caps_lock"
-              ]
-            }
-          },
-          "to": [
-            {
-              "key_code": "f2",
-              "modifiers": [
-                "fn",
-                "left_command"
-              ]
-            }
-          ],
-          "conditions": [
-            {
-              "type": "frontmost_application_if",
-              "bundle_identifiers": [
-                "^com\\.microsoft\\.VSCode$",
-                "^com\\.microsoft\\.VSCodeInsiders$",
-                "^com\\.vscodium$"
-              ]
-            }
-          ],
-          "description": "VS Code: Windows shortcut."
-        },
-        {
-          "type": "basic",
-          "from": {
-            "key_code": "f2",
-            "modifiers": {
-              "mandatory": [
-                "control",
-                "shift"
-              ],
-              "optional": [
-                "caps_lock"
-              ]
-            }
-          },
-          "to": [
-            {
-              "key_code": "f2",
-              "modifiers": [
-                "fn",
-                "left_command",
-                "left_shift"
-              ]
-            }
-          ],
-          "conditions": [
-            {
-              "type": "frontmost_application_if",
-              "bundle_identifiers": [
-                "^com\\.microsoft\\.VSCode$",
-                "^com\\.microsoft\\.VSCodeInsiders$",
-                "^com\\.vscodium$"
-              ]
-            }
-          ],
-          "description": "VS Code: Windows shortcut."
-        },
-        {
-          "type": "basic",
-          "from": {
-            "key_code": "f3",
-            "modifiers": {
-              "mandatory": [
-                "control"
-              ],
-              "optional": [
-                "caps_lock"
-              ]
-            }
-          },
-          "to": [
-            {
-              "key_code": "f3",
-              "modifiers": [
-                "fn",
-                "left_command"
-              ]
-            }
-          ],
-          "conditions": [
-            {
-              "type": "frontmost_application_if",
-              "bundle_identifiers": [
-                "^com\\.microsoft\\.VSCode$",
-                "^com\\.microsoft\\.VSCodeInsiders$",
-                "^com\\.vscodium$"
-              ]
-            }
-          ],
-          "description": "VS Code: Windows shortcut."
-        },
-        {
-          "type": "basic",
-          "from": {
-            "key_code": "f3",
-            "modifiers": {
-              "mandatory": [
-                "control",
-                "shift"
-              ],
-              "optional": [
-                "caps_lock"
-              ]
-            }
-          },
-          "to": [
-            {
-              "key_code": "f3",
-              "modifiers": [
-                "fn",
-                "left_command",
-                "left_shift"
-              ]
-            }
-          ],
-          "conditions": [
-            {
-              "type": "frontmost_application_if",
-              "bundle_identifiers": [
-                "^com\\.microsoft\\.VSCode$",
-                "^com\\.microsoft\\.VSCodeInsiders$",
-                "^com\\.vscodium$"
-              ]
-            }
-          ],
-          "description": "VS Code: Windows shortcut."
-        },
-        {
-          "type": "basic",
-          "from": {
-            "key_code": "f5",
-            "modifiers": {
-              "mandatory": [
-                "control",
-                "shift"
-              ],
-              "optional": [
-                "caps_lock"
-              ]
-            }
-          },
-          "to": [
-            {
-              "key_code": "f5",
-              "modifiers": [
-                "fn",
-                "left_command",
-                "left_shift"
-              ]
-            }
-          ],
-          "conditions": [
-            {
-              "type": "frontmost_application_if",
-              "bundle_identifiers": [
-                "^com\\.microsoft\\.VSCode$",
-                "^com\\.microsoft\\.VSCodeInsiders$",
-                "^com\\.vscodium$"
-              ]
-            }
-          ],
-          "description": "VS Code: Windows shortcut."
-        },
-        {
-          "type": "basic",
-          "from": {
-            "key_code": "f12",
-            "modifiers": {
-              "mandatory": [
-                "control"
-              ],
-              "optional": [
-                "caps_lock"
-              ]
-            }
-          },
-          "to": [
-            {
-              "key_code": "f12",
-              "modifiers": [
-                "fn",
-                "left_command"
-              ]
-            }
-          ],
-          "conditions": [
-            {
-              "type": "frontmost_application_if",
-              "bundle_identifiers": [
-                "^com\\.microsoft\\.VSCode$",
-                "^com\\.microsoft\\.VSCodeInsiders$",
-                "^com\\.vscodium$"
-              ]
-            }
-          ],
-          "description": "VS Code: Windows shortcut."
-        },
-        {
-          "type": "basic",
-          "from": {
-            "key_code": "f12",
-            "modifiers": {
-              "mandatory": [
-                "control",
-                "shift"
-              ],
-              "optional": [
-                "caps_lock"
-              ]
-            }
-          },
-          "to": [
-            {
-              "key_code": "f12",
-              "modifiers": [
-                "fn",
-                "left_command",
-                "left_shift"
-              ]
-            }
-          ],
-          "conditions": [
-            {
-              "type": "frontmost_application_if",
-              "bundle_identifiers": [
-                "^com\\.microsoft\\.VSCode$",
-                "^com\\.microsoft\\.VSCodeInsiders$",
-                "^com\\.vscodium$"
-              ]
-            }
-          ],
-          "description": "VS Code: Windows shortcut."
-        },
-        {
-          "type": "basic",
-          "from": {
             "key_code": "i",
             "modifiers": {
               "mandatory": [
@@ -4413,11 +5364,10 @@
         {
           "type": "basic",
           "from": {
-            "key_code": "a",
+            "key_code": "f2",
             "modifiers": {
               "mandatory": [
-                "control",
-                "option"
+                "control"
               ],
               "optional": [
                 "caps_lock"
@@ -4426,10 +5376,9 @@
           },
           "to": [
             {
-              "key_code": "a",
+              "key_code": "f2",
               "modifiers": [
-                "left_command",
-                "left_option"
+                "left_command"
               ]
             }
           ],
@@ -4441,6 +5390,528 @@
                 "^com\\.microsoft\\.VSCodeInsiders$",
                 "^com\\.vscodium$"
               ]
+            },
+            {
+              "type": "variable_if",
+              "name": "system.use_fkeys_as_standard_function_keys",
+              "value": true
+            }
+          ],
+          "description": "VS Code: Windows shortcut."
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "f2",
+            "modifiers": {
+              "mandatory": [
+                "control",
+                "shift"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "f2",
+              "modifiers": [
+                "left_command",
+                "left_shift"
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^com\\.microsoft\\.VSCode$",
+                "^com\\.microsoft\\.VSCodeInsiders$",
+                "^com\\.vscodium$"
+              ]
+            },
+            {
+              "type": "variable_if",
+              "name": "system.use_fkeys_as_standard_function_keys",
+              "value": true
+            }
+          ],
+          "description": "VS Code: Windows shortcut."
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "f3",
+            "modifiers": {
+              "mandatory": [
+                "control"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "f3",
+              "modifiers": [
+                "left_command"
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^com\\.microsoft\\.VSCode$",
+                "^com\\.microsoft\\.VSCodeInsiders$",
+                "^com\\.vscodium$"
+              ]
+            },
+            {
+              "type": "variable_if",
+              "name": "system.use_fkeys_as_standard_function_keys",
+              "value": true
+            }
+          ],
+          "description": "VS Code: Windows shortcut."
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "f3",
+            "modifiers": {
+              "mandatory": [
+                "control",
+                "shift"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "f3",
+              "modifiers": [
+                "left_command",
+                "left_shift"
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^com\\.microsoft\\.VSCode$",
+                "^com\\.microsoft\\.VSCodeInsiders$",
+                "^com\\.vscodium$"
+              ]
+            },
+            {
+              "type": "variable_if",
+              "name": "system.use_fkeys_as_standard_function_keys",
+              "value": true
+            }
+          ],
+          "description": "VS Code: Windows shortcut."
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "f5",
+            "modifiers": {
+              "mandatory": [
+                "control",
+                "shift"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "f5",
+              "modifiers": [
+                "left_command",
+                "left_shift"
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^com\\.microsoft\\.VSCode$",
+                "^com\\.microsoft\\.VSCodeInsiders$",
+                "^com\\.vscodium$"
+              ]
+            },
+            {
+              "type": "variable_if",
+              "name": "system.use_fkeys_as_standard_function_keys",
+              "value": true
+            }
+          ],
+          "description": "VS Code: Windows shortcut."
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "f12",
+            "modifiers": {
+              "mandatory": [
+                "control"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "f12",
+              "modifiers": [
+                "left_command"
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^com\\.microsoft\\.VSCode$",
+                "^com\\.microsoft\\.VSCodeInsiders$",
+                "^com\\.vscodium$"
+              ]
+            },
+            {
+              "type": "variable_if",
+              "name": "system.use_fkeys_as_standard_function_keys",
+              "value": true
+            }
+          ],
+          "description": "VS Code: Windows shortcut."
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "f12",
+            "modifiers": {
+              "mandatory": [
+                "control",
+                "shift"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "f12",
+              "modifiers": [
+                "left_command",
+                "left_shift"
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^com\\.microsoft\\.VSCode$",
+                "^com\\.microsoft\\.VSCodeInsiders$",
+                "^com\\.vscodium$"
+              ]
+            },
+            {
+              "type": "variable_if",
+              "name": "system.use_fkeys_as_standard_function_keys",
+              "value": true
+            }
+          ],
+          "description": "VS Code: Windows shortcut."
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "f2",
+            "modifiers": {
+              "mandatory": [
+                "control"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "f2",
+              "modifiers": [
+                "fn",
+                "left_command"
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^com\\.microsoft\\.VSCode$",
+                "^com\\.microsoft\\.VSCodeInsiders$",
+                "^com\\.vscodium$"
+              ]
+            },
+            {
+              "type": "variable_unless",
+              "name": "system.use_fkeys_as_standard_function_keys",
+              "value": true
+            }
+          ],
+          "description": "VS Code: Windows shortcut."
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "f2",
+            "modifiers": {
+              "mandatory": [
+                "control",
+                "shift"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "f2",
+              "modifiers": [
+                "fn",
+                "left_command",
+                "left_shift"
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^com\\.microsoft\\.VSCode$",
+                "^com\\.microsoft\\.VSCodeInsiders$",
+                "^com\\.vscodium$"
+              ]
+            },
+            {
+              "type": "variable_unless",
+              "name": "system.use_fkeys_as_standard_function_keys",
+              "value": true
+            }
+          ],
+          "description": "VS Code: Windows shortcut."
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "f3",
+            "modifiers": {
+              "mandatory": [
+                "control"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "f3",
+              "modifiers": [
+                "fn",
+                "left_command"
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^com\\.microsoft\\.VSCode$",
+                "^com\\.microsoft\\.VSCodeInsiders$",
+                "^com\\.vscodium$"
+              ]
+            },
+            {
+              "type": "variable_unless",
+              "name": "system.use_fkeys_as_standard_function_keys",
+              "value": true
+            }
+          ],
+          "description": "VS Code: Windows shortcut."
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "f3",
+            "modifiers": {
+              "mandatory": [
+                "control",
+                "shift"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "f3",
+              "modifiers": [
+                "fn",
+                "left_command",
+                "left_shift"
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^com\\.microsoft\\.VSCode$",
+                "^com\\.microsoft\\.VSCodeInsiders$",
+                "^com\\.vscodium$"
+              ]
+            },
+            {
+              "type": "variable_unless",
+              "name": "system.use_fkeys_as_standard_function_keys",
+              "value": true
+            }
+          ],
+          "description": "VS Code: Windows shortcut."
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "f5",
+            "modifiers": {
+              "mandatory": [
+                "control",
+                "shift"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "f5",
+              "modifiers": [
+                "fn",
+                "left_command",
+                "left_shift"
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^com\\.microsoft\\.VSCode$",
+                "^com\\.microsoft\\.VSCodeInsiders$",
+                "^com\\.vscodium$"
+              ]
+            },
+            {
+              "type": "variable_unless",
+              "name": "system.use_fkeys_as_standard_function_keys",
+              "value": true
+            }
+          ],
+          "description": "VS Code: Windows shortcut."
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "f12",
+            "modifiers": {
+              "mandatory": [
+                "control"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "f12",
+              "modifiers": [
+                "fn",
+                "left_command"
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^com\\.microsoft\\.VSCode$",
+                "^com\\.microsoft\\.VSCodeInsiders$",
+                "^com\\.vscodium$"
+              ]
+            },
+            {
+              "type": "variable_unless",
+              "name": "system.use_fkeys_as_standard_function_keys",
+              "value": true
+            }
+          ],
+          "description": "VS Code: Windows shortcut."
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "f12",
+            "modifiers": {
+              "mandatory": [
+                "control",
+                "shift"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "f12",
+              "modifiers": [
+                "fn",
+                "left_command",
+                "left_shift"
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^com\\.microsoft\\.VSCode$",
+                "^com\\.microsoft\\.VSCodeInsiders$",
+                "^com\\.vscodium$"
+              ]
+            },
+            {
+              "type": "variable_unless",
+              "name": "system.use_fkeys_as_standard_function_keys",
+              "value": true
             }
           ],
           "description": "VS Code: Windows shortcut."
@@ -4518,76 +5989,6 @@
         {
           "type": "basic",
           "from": {
-            "key_code": "d",
-            "modifiers": {
-              "mandatory": [
-                "control",
-                "option"
-              ],
-              "optional": [
-                "caps_lock"
-              ]
-            }
-          },
-          "to": [
-            {
-              "key_code": "d",
-              "modifiers": [
-                "left_command",
-                "left_option"
-              ]
-            }
-          ],
-          "conditions": [
-            {
-              "type": "frontmost_application_if",
-              "bundle_identifiers": [
-                "^com\\.microsoft\\.VSCode$",
-                "^com\\.microsoft\\.VSCodeInsiders$",
-                "^com\\.vscodium$"
-              ]
-            }
-          ],
-          "description": "VS Code: Windows shortcut."
-        },
-        {
-          "type": "basic",
-          "from": {
-            "key_code": "e",
-            "modifiers": {
-              "mandatory": [
-                "control",
-                "option"
-              ],
-              "optional": [
-                "caps_lock"
-              ]
-            }
-          },
-          "to": [
-            {
-              "key_code": "e",
-              "modifiers": [
-                "left_command",
-                "left_option"
-              ]
-            }
-          ],
-          "conditions": [
-            {
-              "type": "frontmost_application_if",
-              "bundle_identifiers": [
-                "^com\\.microsoft\\.VSCode$",
-                "^com\\.microsoft\\.VSCodeInsiders$",
-                "^com\\.vscodium$"
-              ]
-            }
-          ],
-          "description": "VS Code: Windows shortcut."
-        },
-        {
-          "type": "basic",
-          "from": {
             "key_code": "f",
             "modifiers": {
               "mandatory": [
@@ -4602,286 +6003,6 @@
           "to": [
             {
               "key_code": "f",
-              "modifiers": [
-                "left_command",
-                "left_option"
-              ]
-            }
-          ],
-          "conditions": [
-            {
-              "type": "frontmost_application_if",
-              "bundle_identifiers": [
-                "^com\\.microsoft\\.VSCode$",
-                "^com\\.microsoft\\.VSCodeInsiders$",
-                "^com\\.vscodium$"
-              ]
-            }
-          ],
-          "description": "VS Code: Windows shortcut."
-        },
-        {
-          "type": "basic",
-          "from": {
-            "key_code": "g",
-            "modifiers": {
-              "mandatory": [
-                "control",
-                "option"
-              ],
-              "optional": [
-                "caps_lock"
-              ]
-            }
-          },
-          "to": [
-            {
-              "key_code": "g",
-              "modifiers": [
-                "left_command",
-                "left_option"
-              ]
-            }
-          ],
-          "conditions": [
-            {
-              "type": "frontmost_application_if",
-              "bundle_identifiers": [
-                "^com\\.microsoft\\.VSCode$",
-                "^com\\.microsoft\\.VSCodeInsiders$",
-                "^com\\.vscodium$"
-              ]
-            }
-          ],
-          "description": "VS Code: Windows shortcut."
-        },
-        {
-          "type": "basic",
-          "from": {
-            "key_code": "h",
-            "modifiers": {
-              "mandatory": [
-                "control",
-                "option"
-              ],
-              "optional": [
-                "caps_lock"
-              ]
-            }
-          },
-          "to": [
-            {
-              "key_code": "h",
-              "modifiers": [
-                "left_command",
-                "left_option"
-              ]
-            }
-          ],
-          "conditions": [
-            {
-              "type": "frontmost_application_if",
-              "bundle_identifiers": [
-                "^com\\.microsoft\\.VSCode$",
-                "^com\\.microsoft\\.VSCodeInsiders$",
-                "^com\\.vscodium$"
-              ]
-            }
-          ],
-          "description": "VS Code: Windows shortcut."
-        },
-        {
-          "type": "basic",
-          "from": {
-            "key_code": "i",
-            "modifiers": {
-              "mandatory": [
-                "control",
-                "option"
-              ],
-              "optional": [
-                "caps_lock"
-              ]
-            }
-          },
-          "to": [
-            {
-              "key_code": "i",
-              "modifiers": [
-                "left_command",
-                "left_option"
-              ]
-            }
-          ],
-          "conditions": [
-            {
-              "type": "frontmost_application_if",
-              "bundle_identifiers": [
-                "^com\\.microsoft\\.VSCode$",
-                "^com\\.microsoft\\.VSCodeInsiders$",
-                "^com\\.vscodium$"
-              ]
-            }
-          ],
-          "description": "VS Code: Windows shortcut."
-        },
-        {
-          "type": "basic",
-          "from": {
-            "key_code": "j",
-            "modifiers": {
-              "mandatory": [
-                "control",
-                "option"
-              ],
-              "optional": [
-                "caps_lock"
-              ]
-            }
-          },
-          "to": [
-            {
-              "key_code": "j",
-              "modifiers": [
-                "left_command",
-                "left_option"
-              ]
-            }
-          ],
-          "conditions": [
-            {
-              "type": "frontmost_application_if",
-              "bundle_identifiers": [
-                "^com\\.microsoft\\.VSCode$",
-                "^com\\.microsoft\\.VSCodeInsiders$",
-                "^com\\.vscodium$"
-              ]
-            }
-          ],
-          "description": "VS Code: Windows shortcut."
-        },
-        {
-          "type": "basic",
-          "from": {
-            "key_code": "k",
-            "modifiers": {
-              "mandatory": [
-                "control",
-                "option"
-              ],
-              "optional": [
-                "caps_lock"
-              ]
-            }
-          },
-          "to": [
-            {
-              "key_code": "k",
-              "modifiers": [
-                "left_command",
-                "left_option"
-              ]
-            }
-          ],
-          "conditions": [
-            {
-              "type": "frontmost_application_if",
-              "bundle_identifiers": [
-                "^com\\.microsoft\\.VSCode$",
-                "^com\\.microsoft\\.VSCodeInsiders$",
-                "^com\\.vscodium$"
-              ]
-            }
-          ],
-          "description": "VS Code: Windows shortcut."
-        },
-        {
-          "type": "basic",
-          "from": {
-            "key_code": "l",
-            "modifiers": {
-              "mandatory": [
-                "control",
-                "option"
-              ],
-              "optional": [
-                "caps_lock"
-              ]
-            }
-          },
-          "to": [
-            {
-              "key_code": "l",
-              "modifiers": [
-                "left_command",
-                "left_option"
-              ]
-            }
-          ],
-          "conditions": [
-            {
-              "type": "frontmost_application_if",
-              "bundle_identifiers": [
-                "^com\\.microsoft\\.VSCode$",
-                "^com\\.microsoft\\.VSCodeInsiders$",
-                "^com\\.vscodium$"
-              ]
-            }
-          ],
-          "description": "VS Code: Windows shortcut."
-        },
-        {
-          "type": "basic",
-          "from": {
-            "key_code": "m",
-            "modifiers": {
-              "mandatory": [
-                "control",
-                "option"
-              ],
-              "optional": [
-                "caps_lock"
-              ]
-            }
-          },
-          "to": [
-            {
-              "key_code": "m",
-              "modifiers": [
-                "left_command",
-                "left_option"
-              ]
-            }
-          ],
-          "conditions": [
-            {
-              "type": "frontmost_application_if",
-              "bundle_identifiers": [
-                "^com\\.microsoft\\.VSCode$",
-                "^com\\.microsoft\\.VSCodeInsiders$",
-                "^com\\.vscodium$"
-              ]
-            }
-          ],
-          "description": "VS Code: Windows shortcut."
-        },
-        {
-          "type": "basic",
-          "from": {
-            "key_code": "n",
-            "modifiers": {
-              "mandatory": [
-                "control",
-                "option"
-              ],
-              "optional": [
-                "caps_lock"
-              ]
-            }
-          },
-          "to": [
-            {
-              "key_code": "n",
               "modifiers": [
                 "left_command",
                 "left_option"
@@ -4938,111 +6059,6 @@
         {
           "type": "basic",
           "from": {
-            "key_code": "p",
-            "modifiers": {
-              "mandatory": [
-                "control",
-                "option"
-              ],
-              "optional": [
-                "caps_lock"
-              ]
-            }
-          },
-          "to": [
-            {
-              "key_code": "p",
-              "modifiers": [
-                "left_command",
-                "left_option"
-              ]
-            }
-          ],
-          "conditions": [
-            {
-              "type": "frontmost_application_if",
-              "bundle_identifiers": [
-                "^com\\.microsoft\\.VSCode$",
-                "^com\\.microsoft\\.VSCodeInsiders$",
-                "^com\\.vscodium$"
-              ]
-            }
-          ],
-          "description": "VS Code: Windows shortcut."
-        },
-        {
-          "type": "basic",
-          "from": {
-            "key_code": "q",
-            "modifiers": {
-              "mandatory": [
-                "control",
-                "option"
-              ],
-              "optional": [
-                "caps_lock"
-              ]
-            }
-          },
-          "to": [
-            {
-              "key_code": "q",
-              "modifiers": [
-                "left_command",
-                "left_option"
-              ]
-            }
-          ],
-          "conditions": [
-            {
-              "type": "frontmost_application_if",
-              "bundle_identifiers": [
-                "^com\\.microsoft\\.VSCode$",
-                "^com\\.microsoft\\.VSCodeInsiders$",
-                "^com\\.vscodium$"
-              ]
-            }
-          ],
-          "description": "VS Code: Windows shortcut."
-        },
-        {
-          "type": "basic",
-          "from": {
-            "key_code": "r",
-            "modifiers": {
-              "mandatory": [
-                "control",
-                "option"
-              ],
-              "optional": [
-                "caps_lock"
-              ]
-            }
-          },
-          "to": [
-            {
-              "key_code": "r",
-              "modifiers": [
-                "left_command",
-                "left_option"
-              ]
-            }
-          ],
-          "conditions": [
-            {
-              "type": "frontmost_application_if",
-              "bundle_identifiers": [
-                "^com\\.microsoft\\.VSCode$",
-                "^com\\.microsoft\\.VSCodeInsiders$",
-                "^com\\.vscodium$"
-              ]
-            }
-          ],
-          "description": "VS Code: Windows shortcut."
-        },
-        {
-          "type": "basic",
-          "from": {
             "key_code": "s",
             "modifiers": {
               "mandatory": [
@@ -5057,76 +6073,6 @@
           "to": [
             {
               "key_code": "s",
-              "modifiers": [
-                "left_command",
-                "left_option"
-              ]
-            }
-          ],
-          "conditions": [
-            {
-              "type": "frontmost_application_if",
-              "bundle_identifiers": [
-                "^com\\.microsoft\\.VSCode$",
-                "^com\\.microsoft\\.VSCodeInsiders$",
-                "^com\\.vscodium$"
-              ]
-            }
-          ],
-          "description": "VS Code: Windows shortcut."
-        },
-        {
-          "type": "basic",
-          "from": {
-            "key_code": "t",
-            "modifiers": {
-              "mandatory": [
-                "control",
-                "option"
-              ],
-              "optional": [
-                "caps_lock"
-              ]
-            }
-          },
-          "to": [
-            {
-              "key_code": "t",
-              "modifiers": [
-                "left_command",
-                "left_option"
-              ]
-            }
-          ],
-          "conditions": [
-            {
-              "type": "frontmost_application_if",
-              "bundle_identifiers": [
-                "^com\\.microsoft\\.VSCode$",
-                "^com\\.microsoft\\.VSCodeInsiders$",
-                "^com\\.vscodium$"
-              ]
-            }
-          ],
-          "description": "VS Code: Windows shortcut."
-        },
-        {
-          "type": "basic",
-          "from": {
-            "key_code": "u",
-            "modifiers": {
-              "mandatory": [
-                "control",
-                "option"
-              ],
-              "optional": [
-                "caps_lock"
-              ]
-            }
-          },
-          "to": [
-            {
-              "key_code": "u",
               "modifiers": [
                 "left_command",
                 "left_option"
@@ -5183,76 +6129,6 @@
         {
           "type": "basic",
           "from": {
-            "key_code": "w",
-            "modifiers": {
-              "mandatory": [
-                "control",
-                "option"
-              ],
-              "optional": [
-                "caps_lock"
-              ]
-            }
-          },
-          "to": [
-            {
-              "key_code": "w",
-              "modifiers": [
-                "left_command",
-                "left_option"
-              ]
-            }
-          ],
-          "conditions": [
-            {
-              "type": "frontmost_application_if",
-              "bundle_identifiers": [
-                "^com\\.microsoft\\.VSCode$",
-                "^com\\.microsoft\\.VSCodeInsiders$",
-                "^com\\.vscodium$"
-              ]
-            }
-          ],
-          "description": "VS Code: Windows shortcut."
-        },
-        {
-          "type": "basic",
-          "from": {
-            "key_code": "x",
-            "modifiers": {
-              "mandatory": [
-                "control",
-                "option"
-              ],
-              "optional": [
-                "caps_lock"
-              ]
-            }
-          },
-          "to": [
-            {
-              "key_code": "x",
-              "modifiers": [
-                "left_command",
-                "left_option"
-              ]
-            }
-          ],
-          "conditions": [
-            {
-              "type": "frontmost_application_if",
-              "bundle_identifiers": [
-                "^com\\.microsoft\\.VSCode$",
-                "^com\\.microsoft\\.VSCodeInsiders$",
-                "^com\\.vscodium$"
-              ]
-            }
-          ],
-          "description": "VS Code: Windows shortcut."
-        },
-        {
-          "type": "basic",
-          "from": {
             "key_code": "y",
             "modifiers": {
               "mandatory": [
@@ -5267,41 +6143,6 @@
           "to": [
             {
               "key_code": "y",
-              "modifiers": [
-                "left_command",
-                "left_option"
-              ]
-            }
-          ],
-          "conditions": [
-            {
-              "type": "frontmost_application_if",
-              "bundle_identifiers": [
-                "^com\\.microsoft\\.VSCode$",
-                "^com\\.microsoft\\.VSCodeInsiders$",
-                "^com\\.vscodium$"
-              ]
-            }
-          ],
-          "description": "VS Code: Windows shortcut."
-        },
-        {
-          "type": "basic",
-          "from": {
-            "key_code": "z",
-            "modifiers": {
-              "mandatory": [
-                "control",
-                "option"
-              ],
-              "optional": [
-                "caps_lock"
-              ]
-            }
-          },
-          "to": [
-            {
-              "key_code": "z",
               "modifiers": [
                 "left_command",
                 "left_option"
@@ -6657,49 +7498,6 @@
         {
           "type": "basic",
           "from": {
-            "key_code": "home",
-            "modifiers": {
-              "mandatory": [
-                "option"
-              ],
-              "optional": [
-                "caps_lock"
-              ]
-            }
-          },
-          "to": [
-            {
-              "key_code": "h",
-              "modifiers": [
-                "left_command",
-                "left_shift"
-              ]
-            }
-          ],
-          "conditions": [
-            {
-              "type": "frontmost_application_if",
-              "bundle_identifiers": [
-                "^org\\.mozilla\\.firefox$",
-                "^org\\.mozilla\\.firefoxdeveloperedition$",
-                "^org\\.mozilla\\.nightly$",
-                "^com\\.microsoft\\.Edge",
-                "^com\\.microsoft\\.edgemac",
-                "^com\\.google\\.Chrome$",
-                "^com\\.brave\\.Browser$",
-                "^com\\.apple\\.Safari$",
-                "^com\\.google\\.Chrome\\.beta$",
-                "^com\\.google\\.Chrome\\.canary$",
-                "^com\\.operasoftware\\.Opera",
-                "^company\\.thebrowser\\.Browser$"
-              ]
-            }
-          ],
-          "description": "Browser: Windows shortcut."
-        },
-        {
-          "type": "basic",
-          "from": {
             "key_code": "d",
             "modifiers": {
               "mandatory": [
@@ -7073,6 +7871,44 @@
         {
           "type": "basic",
           "from": {
+            "key_code": "home",
+            "modifiers": {
+              "mandatory": [
+                "option"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "h",
+              "modifiers": [
+                "left_command",
+                "left_shift"
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^com\\.google\\.Chrome",
+                "^com\\.brave\\.Browser",
+                "^com\\.microsoft\\.Edge",
+                "^com\\.microsoft\\.edgemac",
+                "^com\\.operasoftware\\.Opera",
+                "^company\\.thebrowser\\.Browser$",
+                "^com\\.apple\\.Safari$"
+              ]
+            }
+          ],
+          "description": "Browser: Windows shortcut."
+        },
+        {
+          "type": "basic",
+          "from": {
             "key_code": "h",
             "modifiers": {
               "mandatory": [
@@ -7102,6 +7938,40 @@
                 "^com\\.operasoftware\\.Opera",
                 "^company\\.thebrowser\\.Browser$",
                 "^com\\.apple\\.Safari$"
+              ]
+            }
+          ],
+          "description": "Browser: Windows shortcut."
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "h",
+            "modifiers": {
+              "mandatory": [
+                "control"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "h",
+              "modifiers": [
+                "left_command",
+                "left_shift"
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^org\\.mozilla\\.firefox$",
+                "^org\\.mozilla\\.firefoxdeveloperedition$",
+                "^org\\.mozilla\\.nightly$"
               ]
             }
           ],
@@ -8266,20 +9136,6 @@
                 "^com\\.jumpdesktop\\.JumpDesktop$",
                 "^tv\\.parsec\\.www$"
               ]
-            },
-            {
-              "type": "variable_unless",
-              "name": "accessibility.focused_ui_element.role_string",
-              "value": 0
-            },
-            {
-              "type": "variable_unless",
-              "name": "accessibility.focused_ui_element.role_string",
-              "value": ""
-            },
-            {
-              "type": "expression_if",
-              "expression": "accessibility.focused_ui_element.role_string like 'AXText*'"
             }
           ],
           "description": "Ctrl+Shift+Home selects to the start of the document."
@@ -8342,20 +9198,6 @@
                 "^com\\.jumpdesktop\\.JumpDesktop$",
                 "^tv\\.parsec\\.www$"
               ]
-            },
-            {
-              "type": "variable_unless",
-              "name": "accessibility.focused_ui_element.role_string",
-              "value": 0
-            },
-            {
-              "type": "variable_unless",
-              "name": "accessibility.focused_ui_element.role_string",
-              "value": ""
-            },
-            {
-              "type": "expression_if",
-              "expression": "accessibility.focused_ui_element.role_string like 'AXText*'"
             }
           ],
           "description": "Ctrl+Home moves to the start of the document."
@@ -8421,18 +9263,8 @@
               ]
             },
             {
-              "type": "variable_unless",
-              "name": "accessibility.focused_ui_element.role_string",
-              "value": 0
-            },
-            {
-              "type": "variable_unless",
-              "name": "accessibility.focused_ui_element.role_string",
-              "value": ""
-            },
-            {
               "type": "expression_if",
-              "expression": "accessibility.focused_ui_element.role_string like 'AXText*'"
+              "expression": "accessibility.focused_ui_element.role_string like 'AXText*' or accessibility.focused_ui_element.role_string == 'AXComboBox'"
             }
           ],
           "description": "Shift+Home selects to the start of the line."
@@ -8494,18 +9326,8 @@
               ]
             },
             {
-              "type": "variable_unless",
-              "name": "accessibility.focused_ui_element.role_string",
-              "value": 0
-            },
-            {
-              "type": "variable_unless",
-              "name": "accessibility.focused_ui_element.role_string",
-              "value": ""
-            },
-            {
               "type": "expression_if",
-              "expression": "accessibility.focused_ui_element.role_string like 'AXText*'"
+              "expression": "accessibility.focused_ui_element.role_string like 'AXText*' or accessibility.focused_ui_element.role_string == 'AXComboBox'"
             }
           ],
           "description": "Home moves to the start of the line."
@@ -8570,20 +9392,6 @@
                 "^com\\.jumpdesktop\\.JumpDesktop$",
                 "^tv\\.parsec\\.www$"
               ]
-            },
-            {
-              "type": "variable_unless",
-              "name": "accessibility.focused_ui_element.role_string",
-              "value": 0
-            },
-            {
-              "type": "variable_unless",
-              "name": "accessibility.focused_ui_element.role_string",
-              "value": ""
-            },
-            {
-              "type": "expression_if",
-              "expression": "accessibility.focused_ui_element.role_string like 'AXText*'"
             }
           ],
           "description": "Ctrl+Shift+End selects to the end of the document."
@@ -8646,20 +9454,6 @@
                 "^com\\.jumpdesktop\\.JumpDesktop$",
                 "^tv\\.parsec\\.www$"
               ]
-            },
-            {
-              "type": "variable_unless",
-              "name": "accessibility.focused_ui_element.role_string",
-              "value": 0
-            },
-            {
-              "type": "variable_unless",
-              "name": "accessibility.focused_ui_element.role_string",
-              "value": ""
-            },
-            {
-              "type": "expression_if",
-              "expression": "accessibility.focused_ui_element.role_string like 'AXText*'"
             }
           ],
           "description": "Ctrl+End moves to the end of the document."
@@ -8725,18 +9519,8 @@
               ]
             },
             {
-              "type": "variable_unless",
-              "name": "accessibility.focused_ui_element.role_string",
-              "value": 0
-            },
-            {
-              "type": "variable_unless",
-              "name": "accessibility.focused_ui_element.role_string",
-              "value": ""
-            },
-            {
               "type": "expression_if",
-              "expression": "accessibility.focused_ui_element.role_string like 'AXText*'"
+              "expression": "accessibility.focused_ui_element.role_string like 'AXText*' or accessibility.focused_ui_element.role_string == 'AXComboBox'"
             }
           ],
           "description": "Shift+End selects to the end of the line."
@@ -8798,18 +9582,8 @@
               ]
             },
             {
-              "type": "variable_unless",
-              "name": "accessibility.focused_ui_element.role_string",
-              "value": 0
-            },
-            {
-              "type": "variable_unless",
-              "name": "accessibility.focused_ui_element.role_string",
-              "value": ""
-            },
-            {
               "type": "expression_if",
-              "expression": "accessibility.focused_ui_element.role_string like 'AXText*'"
+              "expression": "accessibility.focused_ui_element.role_string like 'AXText*' or accessibility.focused_ui_element.role_string == 'AXComboBox'"
             }
           ],
           "description": "End moves to the end of the line."

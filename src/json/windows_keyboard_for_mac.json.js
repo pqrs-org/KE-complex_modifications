@@ -152,7 +152,8 @@ function addVisualStudioCode(manipulators, focusedRole) {
     ['semicolon', ctrlShift, ['slash', commandShift]],
   ])
 
-  // Terminal (and single-line inputs).
+  // The terminal, which shares AXTextField with single-line inputs. Those get
+  // both actions only for C, A, X, Z and Y.
   add(terminal, [
     // Order matters: the first output must not undo the second.
     ['c', ctrl, ['c', command], ['c', control]],
@@ -177,44 +178,60 @@ function addVisualStudioCode(manipulators, focusedRole) {
     ['right_arrow', ['option'], ['right_arrow', ['left_option']]],
   ])
   // Shell control characters. Chords that VS Code keeps from the shell on
-  // Windows (Ctrl+F, I, J, P, V) are left to the general rules.
+  // Windows (Ctrl+E, F, I, J, P, V) are left to the other rules. Ctrl+G, Q and R
+  // are covered by the VS Code rules below.
   add(
     terminal,
     [
-      'b', 'd', 'e', 'g', 'h', 'k', 'l', 'm', 'n', 'o', 'q', 'r', 's', 't', 'u',
-      'w', 'open_bracket', 'close_bracket', 'backslash', 'slash',
+      'b', 'd', 'h', 'k', 'l', 'm', 'n', 'o', 's', 't', 'u', 'w',
+      'open_bracket', 'close_bracket', 'backslash', 'slash',
     ].map(function (keyCode) {
       return [keyCode, ctrl, [keyCode, control]]
     })
   )
 
   // Two-stroke chords (Ctrl+K ...): the second stroke is Command on macOS even
-  // where the same key alone is Control.
+  // where the same key alone is Control. The first stroke records its time,
+  // because pressing Ctrl again would cancel a to_delayed_action.
   var chord = 'windows_keyboard_for_mac_vscode_chord'
-  function setChord(value) {
-    return { set_variable: { name: chord, value: value } }
-  }
-  var first = basic(
-    'k',
-    ctrl,
-    [toKey('k', command), setChord(1)],
-    editor,
-    'VS Code: first stroke of a Ctrl+K chord.'
+  manipulators.push(
+    basic(
+      'k',
+      ctrl,
+      [
+        toKey('k', command),
+        {
+          set_variable: {
+            name: chord,
+            expression: 'system.now.milliseconds',
+          },
+        },
+      ],
+      editor,
+      'VS Code: first stroke of a Ctrl+K chord.'
+    )
   )
-  first.to_delayed_action = {
-    to_if_invoked: [setChord(0)],
-    to_if_canceled: [setChord(0)],
-  }
-  first.parameters = { 'basic.to_delayed_action_delay_milliseconds': 3000 }
-  manipulators.push(first)
-  ;['r', 'q', 'm', 'up_arrow', 'down_arrow', 'left_arrow', 'right_arrow'].forEach(
+  // Every Ctrl+Key second stroke VS Code binds is Command+Key on macOS. Listing
+  // them all also ends the chord once it is complete.
+  var secondStrokes = 'abcdefijklmnopqrstuwx'
+    .split('')
+    .concat(karabiner.numbers, [
+      'up_arrow', 'down_arrow', 'left_arrow', 'right_arrow',
+    ])
+  secondStrokes.forEach(
     function (keyCode) {
       manipulators.push(
         basic(
           keyCode,
           ctrl,
-          [toKey(keyCode, command), setChord(0)],
-          editor.concat([{ type: 'variable_if', name: chord, value: 1 }]),
+          [toKey(keyCode, command), { set_variable: { name: chord, value: 0 } }],
+          editor.concat([
+            {
+              type: 'expression_if',
+              // VS Code gives up on a chord after five seconds.
+              expression: 'system.now.milliseconds - ' + chord + ' < 5000',
+            },
+          ]),
           'VS Code: second stroke of a Ctrl+K chord.'
         )
       )
@@ -267,6 +284,7 @@ function addVisualStudioCode(manipulators, focusedRole) {
 
   // Chords that are different keys on macOS.
   add([vscode], [
+    ['e', ctrl, ['p', command]],
     ['h', ctrl, ['f', commandOption]],
     ['spacebar', ctrlShift, ['spacebar', commandShift]],
     ['open_bracket', ctrlShift, ['open_bracket', commandOption]],
@@ -275,28 +293,40 @@ function addVisualStudioCode(manipulators, focusedRole) {
     ['page_down', ctrl, ['close_bracket', commandShift]],
     ['page_up', ctrlShift, ['k', command], ['left_arrow', commandShift]],
     ['page_down', ctrlShift, ['k', command], ['right_arrow', commandShift]],
-    ['f2', ctrl, ['f2', ['fn', 'left_command']]],
-    ['f2', ctrlShift, ['f2', ['fn', 'left_command', 'left_shift']]],
-    ['f3', ctrl, ['f3', ['fn', 'left_command']]],
-    ['f3', ctrlShift, ['f3', ['fn', 'left_command', 'left_shift']]],
-    ['f5', ctrlShift, ['f5', ['fn', 'left_command', 'left_shift']]],
-    ['f12', ctrl, ['f12', ['fn', 'left_command']]],
-    ['f12', ctrlShift, ['f12', ['fn', 'left_command', 'left_shift']]],
     ['i', ctrlAlt, ['i', controlCommand]],
     ['left_arrow', ctrlAlt, ['left_arrow', controlCommand]],
     ['right_arrow', ctrlAlt, ['right_arrow', controlCommand]],
   ])
-  // Every other Ctrl+Alt chord is Command+Option on macOS.
+  // With "Use F1, F2, etc. keys as standard function keys" off, macOS needs fn
+  // to see an F-key. With it on, fn would turn the F-key into a media key.
+  var standardFunctionKeys = 'system.use_fkeys_as_standard_function_keys'
+  ;[
+    ['variable_if', []],
+    ['variable_unless', ['fn']],
+  ].forEach(function (variant) {
+    var setting = { type: variant[0], name: standardFunctionKeys, value: true }
+    var fnCommand = variant[1].concat(command)
+    var fnCommandShift = variant[1].concat(commandShift)
+    add([vscode, setting], [
+      ['f2', ctrl, ['f2', fnCommand]],
+      ['f2', ctrlShift, ['f2', fnCommandShift]],
+      ['f3', ctrl, ['f3', fnCommand]],
+      ['f3', ctrlShift, ['f3', fnCommandShift]],
+      ['f5', ctrlShift, ['f5', fnCommandShift]],
+      ['f12', ctrl, ['f12', fnCommand]],
+      ['f12', ctrlShift, ['f12', fnCommandShift]],
+    ])
+  })
+  // The other Ctrl+Alt chords VS Code binds are Command+Option on macOS. Other
+  // letters stay as they are: Command+Option+H and D are macOS shortcuts.
   add(
     [vscode],
-    karabiner.letters
-      .concat([
-        'up_arrow', 'down_arrow', 'page_up', 'page_down', 'return_or_enter',
-        'delete_or_backspace', 'period', 'slash',
-      ])
-      .map(function (keyCode) {
-        return [keyCode, ctrlAlt, [keyCode, commandOption]]
-      })
+    [
+      'b', 'c', 'f', 'o', 's', 'v', 'y', 'up_arrow', 'down_arrow', 'page_up',
+      'page_down', 'return_or_enter', 'delete_or_backspace', 'period', 'slash',
+    ].map(function (keyCode) {
+      return [keyCode, ctrlAlt, [keyCode, commandOption]]
+    })
   )
 
   // Outside the terminal. Ctrl+Space is the macOS input-source shortcut, so
@@ -359,7 +389,6 @@ function addBrowsers(manipulators, browserBundles) {
 
   add(browserBundles, [
     ['delete_forward', ['control', 'shift'], 'delete_or_backspace', commandShift],
-    ['home', ['option'], 'h', commandShift],
     ['d', ['left_option'], 'l', command],
     ['f6', [], 'l', command],
     ['f11', [], 'f', ['left_control', 'left_command']],
@@ -372,8 +401,18 @@ function addBrowsers(manipulators, browserBundles) {
     ['q', ['control', 'shift'], 'q', command],
   ])
   add(chromiumBundles.concat(['^com\\.apple\\.Safari$']), [
+    // Firefox has its own Option+Home.
+    ['home', ['option'], 'h', commandShift],
     ['h', ['control'], 'y', command],
   ])
+  add(
+    [
+      '^org\\.mozilla\\.firefox$',
+      '^org\\.mozilla\\.firefoxdeveloperedition$',
+      '^org\\.mozilla\\.nightly$',
+    ],
+    [['h', ['control'], 'h', commandShift]]
+  )
   add(chromiumBundles, [
     ['j', ['control'], 'j', commandShift],
     ['j', ['control', 'shift'], 'j', commandOption],
@@ -429,13 +468,17 @@ function main() {
   var manipulators = []
 
   // Home and End move within a line only while a text control is focused.
-  // Elsewhere they must stay native: Command+Left is Back in browsers.
+  // Elsewhere they must stay native: Command+Left is Back in browsers. With Ctrl
+  // they send Command+Up and Down, which never navigate back, so no check there.
   var focusedRole = 'accessibility.focused_ui_element.role_string'
   var textEditingConditions = [
     remoteUnless,
-    { type: 'variable_unless', name: focusedRole, value: 0 },
-    { type: 'variable_unless', name: focusedRole, value: '' },
-    { type: 'expression_if', expression: focusedRole + " like 'AXText*'" },
+    {
+      type: 'expression_if',
+      // Web inputs with role="combobox", as search boxes often are.
+      expression:
+        focusedRole + " like 'AXText*' or " + focusedRole + " == 'AXComboBox'",
+    },
   ]
 
   addVisualStudioCode(manipulators, focusedRole)
@@ -609,12 +652,12 @@ function main() {
 
   // Windows text navigation and deletion.
   manipulators.push(
-    basic('home', ['control', 'shift'], [toKey('up_arrow', ['left_command', 'left_shift'])], textEditingConditions, 'Ctrl+Shift+Home selects to the start of the document.'),
-    basic('home', ['control'], [toKey('up_arrow', ['left_command'])], textEditingConditions, 'Ctrl+Home moves to the start of the document.'),
+    basic('home', ['control', 'shift'], [toKey('up_arrow', ['left_command', 'left_shift'])], [remoteUnless], 'Ctrl+Shift+Home selects to the start of the document.'),
+    basic('home', ['control'], [toKey('up_arrow', ['left_command'])], [remoteUnless], 'Ctrl+Home moves to the start of the document.'),
     basic('home', ['shift'], [toKey('left_arrow', ['left_command', 'left_shift'])], textEditingConditions, 'Shift+Home selects to the start of the line.'),
     basic('home', [], [toKey('left_arrow', ['left_command'])], textEditingConditions, 'Home moves to the start of the line.'),
-    basic('end', ['control', 'shift'], [toKey('down_arrow', ['left_command', 'left_shift'])], textEditingConditions, 'Ctrl+Shift+End selects to the end of the document.'),
-    basic('end', ['control'], [toKey('down_arrow', ['left_command'])], textEditingConditions, 'Ctrl+End moves to the end of the document.'),
+    basic('end', ['control', 'shift'], [toKey('down_arrow', ['left_command', 'left_shift'])], [remoteUnless], 'Ctrl+Shift+End selects to the end of the document.'),
+    basic('end', ['control'], [toKey('down_arrow', ['left_command'])], [remoteUnless], 'Ctrl+End moves to the end of the document.'),
     basic('end', ['shift'], [toKey('right_arrow', ['left_command', 'left_shift'])], textEditingConditions, 'Shift+End selects to the end of the line.'),
     basic('end', [], [toKey('right_arrow', ['left_command'])], textEditingConditions, 'End moves to the end of the line.')
   )
