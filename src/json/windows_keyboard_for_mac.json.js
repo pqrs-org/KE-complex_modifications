@@ -130,12 +130,6 @@ function addVisualStudioCode(manipulators, focusedRole) {
   // ABNT2: these go first, ahead of the rules that assume a US layout.
   add([vscode, abnt2], [
     ['grave_accent_and_tilde', ctrl, ['open_bracket', controlShift]],
-    ['grave_accent_and_tilde', ctrlShift, ['quote', control]],
-    [
-      'grave_accent_and_tilde',
-      ['control', 'option', 'shift'],
-      ['quote', ['left_control', 'left_option']],
-    ],
     ['open_bracket', ctrlShift, ['close_bracket', commandOption]],
     ['close_bracket', ctrlShift, ['backslash', commandOption]],
     ['backslash', ctrlShift, ['non_us_backslash', commandShift]],
