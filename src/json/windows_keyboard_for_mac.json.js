@@ -191,53 +191,47 @@ function addVisualStudioCode(manipulators, focusedRole) {
   )
 
   // Two-stroke chords (Ctrl+K ...): the second stroke is Command on macOS even
-  // where the same key alone is Control. The first stroke records its time,
-  // because pressing Ctrl again would cancel a to_delayed_action.
+  // where the same key alone is Control.
   var chord = 'windows_keyboard_for_mac_vscode_chord'
-  // Every Ctrl+Key second stroke VS Code binds is Command+Key on macOS. Listing
-  // them all also ends the chord once it is complete.
-  var secondStrokes = 'abcdefijklmnopqrstuwx'
-    .split('')
-    .concat(karabiner.numbers, [
-      'up_arrow', 'down_arrow', 'left_arrow', 'right_arrow',
-    ])
-  secondStrokes.forEach(
-    function (keyCode) {
-      manipulators.push(
-        basic(
-          keyCode,
-          ctrl,
-          [toKey(keyCode, command), { set_variable: { name: chord, value: 0 } }],
-          editor.concat([
-            {
-              type: 'expression_if',
-              // VS Code gives up on a chord after five seconds.
-              expression: 'system.now.milliseconds - ' + chord + ' < 5000',
-            },
-          ]),
-          'VS Code: second stroke of a Ctrl+K chord.'
-        )
-      )
-    }
-  )
-  // After the second strokes, so that Ctrl+K Ctrl+K ends a chord.
-  manipulators.push(
-    basic(
-      'k',
-      ctrl,
-      [
-        toKey('k', command),
-        {
-          set_variable: {
-            name: chord,
-            expression: 'system.now.milliseconds',
+  var clearChord = { set_variable: { name: chord, value: 0 } }
+  ;[
+    'e', 'k', 'r', 'q', 'm',
+    'up_arrow', 'down_arrow', 'left_arrow', 'right_arrow',
+  ].forEach(function (keyCode) {
+    manipulators.push(
+      basic(
+        keyCode,
+        ctrl,
+        [toKey(keyCode, command), clearChord],
+        editor.concat([
+          {
+            type: 'expression_if',
+            expression: 'system.now.milliseconds - ' + chord + ' < 5000',
           },
-        },
-      ],
-      editor,
-      'VS Code: first stroke of a Ctrl+K chord.'
+        ]),
+        'VS Code: second stroke of a Ctrl+K chord.'
+      )
     )
+  })
+  // The first stroke must come after the second ones: any later key press, Ctrl
+  // included, cancels its delayed action and so ends the chord. The time check
+  // above ends it too, in case the keyboard disconnects before that.
+  var firstStroke = basic(
+    'k',
+    ctrl,
+    [
+      toKey('k', command),
+      { set_variable: { name: chord, expression: 'system.now.milliseconds' } },
+    ],
+    editor,
+    'VS Code: first stroke of a Ctrl+K chord.'
   )
+  firstStroke.to_delayed_action = { to_if_canceled: [clearChord] }
+  firstStroke.parameters = {
+    'basic.to_delayed_action_delay_milliseconds': 5000,
+  }
+  manipulators.push(firstStroke)
+
   // The terminal's suggestion popup also reports AXStaticText. Control+C is
   // unbound elsewhere in VS Code for macOS, so sending it too is harmless.
   add(popup, [['c', ctrl, ['c', command], ['c', control]]])
