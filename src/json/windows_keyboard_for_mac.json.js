@@ -194,23 +194,6 @@ function addVisualStudioCode(manipulators, focusedRole) {
   // where the same key alone is Control. The first stroke records its time,
   // because pressing Ctrl again would cancel a to_delayed_action.
   var chord = 'windows_keyboard_for_mac_vscode_chord'
-  manipulators.push(
-    basic(
-      'k',
-      ctrl,
-      [
-        toKey('k', command),
-        {
-          set_variable: {
-            name: chord,
-            expression: 'system.now.milliseconds',
-          },
-        },
-      ],
-      editor,
-      'VS Code: first stroke of a Ctrl+K chord.'
-    )
-  )
   // Every Ctrl+Key second stroke VS Code binds is Command+Key on macOS. Listing
   // them all also ends the chord once it is complete.
   var secondStrokes = 'abcdefijklmnopqrstuwx'
@@ -237,7 +220,24 @@ function addVisualStudioCode(manipulators, focusedRole) {
       )
     }
   )
-
+  // After the second strokes, so that Ctrl+K Ctrl+K ends a chord.
+  manipulators.push(
+    basic(
+      'k',
+      ctrl,
+      [
+        toKey('k', command),
+        {
+          set_variable: {
+            name: chord,
+            expression: 'system.now.milliseconds',
+          },
+        },
+      ],
+      editor,
+      'VS Code: first stroke of a Ctrl+K chord.'
+    )
+  )
   // The terminal's suggestion popup also reports AXStaticText. Control+C is
   // unbound elsewhere in VS Code for macOS, so sending it too is harmless.
   add(popup, [['c', ctrl, ['c', command], ['c', control]]])

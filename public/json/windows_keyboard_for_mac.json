@@ -2215,50 +2215,6 @@
         {
           "type": "basic",
           "from": {
-            "key_code": "k",
-            "modifiers": {
-              "mandatory": [
-                "control"
-              ],
-              "optional": [
-                "caps_lock"
-              ]
-            }
-          },
-          "to": [
-            {
-              "key_code": "k",
-              "modifiers": [
-                "left_command"
-              ]
-            },
-            {
-              "set_variable": {
-                "name": "windows_keyboard_for_mac_vscode_chord",
-                "expression": "system.now.milliseconds"
-              }
-            }
-          ],
-          "conditions": [
-            {
-              "type": "frontmost_application_if",
-              "bundle_identifiers": [
-                "^com\\.microsoft\\.VSCode$",
-                "^com\\.microsoft\\.VSCodeInsiders$",
-                "^com\\.vscodium$"
-              ]
-            },
-            {
-              "type": "variable_unless",
-              "name": "accessibility.focused_ui_element.role_string",
-              "value": "AXTextField"
-            }
-          ],
-          "description": "VS Code: first stroke of a Ctrl+K chord."
-        },
-        {
-          "type": "basic",
-          "from": {
             "key_code": "a",
             "modifiers": {
               "mandatory": [
@@ -3935,6 +3891,50 @@
             }
           ],
           "description": "VS Code: second stroke of a Ctrl+K chord."
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "k",
+            "modifiers": {
+              "mandatory": [
+                "control"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "k",
+              "modifiers": [
+                "left_command"
+              ]
+            },
+            {
+              "set_variable": {
+                "name": "windows_keyboard_for_mac_vscode_chord",
+                "expression": "system.now.milliseconds"
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^com\\.microsoft\\.VSCode$",
+                "^com\\.microsoft\\.VSCodeInsiders$",
+                "^com\\.vscodium$"
+              ]
+            },
+            {
+              "type": "variable_unless",
+              "name": "accessibility.focused_ui_element.role_string",
+              "value": "AXTextField"
+            }
+          ],
+          "description": "VS Code: first stroke of a Ctrl+K chord."
         },
         {
           "type": "basic",
