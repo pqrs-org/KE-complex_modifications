@@ -1985,6 +1985,422 @@
         {
           "type": "basic",
           "from": {
+            "key_code": "c",
+            "modifiers": {
+              "mandatory": [
+                "control"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "c",
+              "modifiers": [
+                "left_command"
+              ]
+            },
+            {
+              "key_code": "c",
+              "modifiers": [
+                "left_control"
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^com\\.microsoft\\.VSCode$",
+                "^com\\.microsoft\\.VSCodeInsiders$",
+                "^com\\.vscodium$"
+              ]
+            },
+            {
+              "type": "variable_if",
+              "name": "accessibility.focused_ui_element.role_string",
+              "value": "AXStaticText"
+            }
+          ],
+          "description": "VS Code: Windows shortcut."
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "home",
+            "modifiers": {
+              "mandatory": [
+                "control",
+                "shift"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "up_arrow",
+              "modifiers": [
+                "left_command",
+                "left_shift"
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^com\\.microsoft\\.VSCode$",
+                "^com\\.microsoft\\.VSCodeInsiders$",
+                "^com\\.vscodium$"
+              ]
+            },
+            {
+              "type": "variable_if",
+              "name": "accessibility.focused_ui_element.role_string",
+              "value": "AXStaticText"
+            }
+          ],
+          "description": "VS Code: Windows shortcut."
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "home",
+            "modifiers": {
+              "mandatory": [
+                "control"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "up_arrow",
+              "modifiers": [
+                "left_command"
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^com\\.microsoft\\.VSCode$",
+                "^com\\.microsoft\\.VSCodeInsiders$",
+                "^com\\.vscodium$"
+              ]
+            },
+            {
+              "type": "variable_if",
+              "name": "accessibility.focused_ui_element.role_string",
+              "value": "AXStaticText"
+            }
+          ],
+          "description": "VS Code: Windows shortcut."
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "home",
+            "modifiers": {
+              "mandatory": [
+                "shift"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "left_arrow",
+              "modifiers": [
+                "left_command",
+                "left_shift"
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^com\\.microsoft\\.VSCode$",
+                "^com\\.microsoft\\.VSCodeInsiders$",
+                "^com\\.vscodium$"
+              ]
+            },
+            {
+              "type": "variable_if",
+              "name": "accessibility.focused_ui_element.role_string",
+              "value": "AXStaticText"
+            }
+          ],
+          "description": "VS Code: Windows shortcut."
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "home",
+            "modifiers": {
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "left_arrow",
+              "modifiers": [
+                "left_command"
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^com\\.microsoft\\.VSCode$",
+                "^com\\.microsoft\\.VSCodeInsiders$",
+                "^com\\.vscodium$"
+              ]
+            },
+            {
+              "type": "variable_if",
+              "name": "accessibility.focused_ui_element.role_string",
+              "value": "AXStaticText"
+            }
+          ],
+          "description": "VS Code: Windows shortcut."
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "end",
+            "modifiers": {
+              "mandatory": [
+                "control",
+                "shift"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "down_arrow",
+              "modifiers": [
+                "left_command",
+                "left_shift"
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^com\\.microsoft\\.VSCode$",
+                "^com\\.microsoft\\.VSCodeInsiders$",
+                "^com\\.vscodium$"
+              ]
+            },
+            {
+              "type": "variable_if",
+              "name": "accessibility.focused_ui_element.role_string",
+              "value": "AXStaticText"
+            }
+          ],
+          "description": "VS Code: Windows shortcut."
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "end",
+            "modifiers": {
+              "mandatory": [
+                "control"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "down_arrow",
+              "modifiers": [
+                "left_command"
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^com\\.microsoft\\.VSCode$",
+                "^com\\.microsoft\\.VSCodeInsiders$",
+                "^com\\.vscodium$"
+              ]
+            },
+            {
+              "type": "variable_if",
+              "name": "accessibility.focused_ui_element.role_string",
+              "value": "AXStaticText"
+            }
+          ],
+          "description": "VS Code: Windows shortcut."
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "end",
+            "modifiers": {
+              "mandatory": [
+                "shift"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "right_arrow",
+              "modifiers": [
+                "left_command",
+                "left_shift"
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^com\\.microsoft\\.VSCode$",
+                "^com\\.microsoft\\.VSCodeInsiders$",
+                "^com\\.vscodium$"
+              ]
+            },
+            {
+              "type": "variable_if",
+              "name": "accessibility.focused_ui_element.role_string",
+              "value": "AXStaticText"
+            }
+          ],
+          "description": "VS Code: Windows shortcut."
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "end",
+            "modifiers": {
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "right_arrow",
+              "modifiers": [
+                "left_command"
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^com\\.microsoft\\.VSCode$",
+                "^com\\.microsoft\\.VSCodeInsiders$",
+                "^com\\.vscodium$"
+              ]
+            },
+            {
+              "type": "variable_if",
+              "name": "accessibility.focused_ui_element.role_string",
+              "value": "AXStaticText"
+            }
+          ],
+          "description": "VS Code: Windows shortcut."
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "return_or_enter",
+            "modifiers": {
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "down_arrow",
+              "modifiers": [
+                "left_command"
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^com\\.microsoft\\.VSCode$",
+                "^com\\.microsoft\\.VSCodeInsiders$",
+                "^com\\.vscodium$"
+              ]
+            },
+            {
+              "type": "expression_if",
+              "expression": "accessibility.focused_ui_element.role_string == 'AXRow' or accessibility.focused_ui_element.role_string == 'AXOutline'"
+            }
+          ],
+          "description": "VS Code: Windows shortcut."
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "keypad_enter",
+            "modifiers": {
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "down_arrow",
+              "modifiers": [
+                "left_command"
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^com\\.microsoft\\.VSCode$",
+                "^com\\.microsoft\\.VSCodeInsiders$",
+                "^com\\.vscodium$"
+              ]
+            },
+            {
+              "type": "expression_if",
+              "expression": "accessibility.focused_ui_element.role_string == 'AXRow' or accessibility.focused_ui_element.role_string == 'AXOutline'"
+            }
+          ],
+          "description": "VS Code: Windows shortcut."
+        },
+        {
+          "type": "basic",
+          "from": {
             "key_code": "return_or_enter",
             "modifiers": {
               "mandatory": [
@@ -2013,8 +2429,111 @@
               ]
             },
             {
-              "type": "expression_unless",
-              "expression": "accessibility.focused_ui_element.role_string like 'AXText*'"
+              "type": "expression_if",
+              "expression": "accessibility.focused_ui_element.role_string == 'AXRow' or accessibility.focused_ui_element.role_string == 'AXOutline'"
+            }
+          ],
+          "description": "VS Code: Windows shortcut."
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "f2",
+            "modifiers": {
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "return_or_enter"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^com\\.microsoft\\.VSCode$",
+                "^com\\.microsoft\\.VSCodeInsiders$",
+                "^com\\.vscodium$"
+              ]
+            },
+            {
+              "type": "expression_if",
+              "expression": "accessibility.focused_ui_element.role_string == 'AXRow' or accessibility.focused_ui_element.role_string == 'AXOutline'"
+            }
+          ],
+          "description": "VS Code: Windows shortcut."
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "delete_forward",
+            "modifiers": {
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "delete_or_backspace",
+              "modifiers": [
+                "left_command"
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^com\\.microsoft\\.VSCode$",
+                "^com\\.microsoft\\.VSCodeInsiders$",
+                "^com\\.vscodium$"
+              ]
+            },
+            {
+              "type": "expression_if",
+              "expression": "accessibility.focused_ui_element.role_string == 'AXRow' or accessibility.focused_ui_element.role_string == 'AXOutline'"
+            }
+          ],
+          "description": "VS Code: Windows shortcut."
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "delete_forward",
+            "modifiers": {
+              "mandatory": [
+                "shift"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "delete_or_backspace",
+              "modifiers": [
+                "left_command",
+                "left_option"
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^com\\.microsoft\\.VSCode$",
+                "^com\\.microsoft\\.VSCodeInsiders$",
+                "^com\\.vscodium$"
+              ]
+            },
+            {
+              "type": "expression_if",
+              "expression": "accessibility.focused_ui_element.role_string == 'AXRow' or accessibility.focused_ui_element.role_string == 'AXOutline'"
             }
           ],
           "description": "VS Code: Windows shortcut."

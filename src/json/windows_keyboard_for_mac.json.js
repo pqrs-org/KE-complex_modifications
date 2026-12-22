@@ -59,10 +59,14 @@ function basic(keyCode, mandatory, to, conditions, description, optional) {
 }
 
 // VS Code's editor and integrated terminal share one bundle identifier. The
-// focused element tells them apart: the terminal input is AXTextField (xterm.js
-// sets aria-multiline="false"), the editor is AXTextArea. The command palette,
-// rename boxes and other single-line inputs are AXTextField too, so chords that
-// mean different things in a shell and in a text box send both actions.
+// focused element tells them apart:
+// - AXTextArea: the editor.
+// - AXTextField: the terminal (xterm.js sets aria-multiline="false"), but also
+//   rename boxes and input prompts, so chords that mean different things in a
+//   shell and in a text box send both actions.
+// - AXStaticText: command palette, Quick Open and suggestion popups, which move
+//   accessibility focus to the highlighted row.
+// - AXRow or AXOutline: the Explorer and other trees.
 function addVisualStudioCode(manipulators, focusedRole) {
   var vscode = appIf(
     karabiner.bundleIdentifiers.visualStudioCode.concat([
@@ -77,6 +81,18 @@ function addVisualStudioCode(manipulators, focusedRole) {
   var editor = [
     vscode,
     { type: 'variable_unless', name: focusedRole, value: 'AXTextField' },
+  ]
+  var popup = [
+    vscode,
+    { type: 'variable_if', name: focusedRole, value: 'AXStaticText' },
+  ]
+  var list = [
+    vscode,
+    {
+      type: 'expression_if',
+      expression:
+        focusedRole + " == 'AXRow' or " + focusedRole + " == 'AXOutline'",
+    },
   ]
 
   // Each row: from key, from modifiers, then one [key, modifiers] per output.
@@ -171,17 +187,31 @@ function addVisualStudioCode(manipulators, focusedRole) {
     }
   )
 
-  // Lists and trees open to the side with Control+Return on macOS.
-  add(
-    [
-      vscode,
-      {
-        type: 'expression_unless',
-        expression: focusedRole + " like 'AXText*'",
-      },
-    ],
-    [['return_or_enter', ctrl, ['return_or_enter', control]]]
-  )
+  // The terminal's suggestion popup also reports AXStaticText. Control+C is
+  // unbound elsewhere in VS Code for macOS, so sending it too is harmless.
+  add(popup, [['c', ctrl, ['c', command], ['c', control]]])
+  // Home and End still move within the line being typed.
+  add(popup, [
+    ['home', ctrlShift, ['up_arrow', commandShift]],
+    ['home', ctrl, ['up_arrow', command]],
+    ['home', ['shift'], ['left_arrow', commandShift]],
+    ['home', [], ['left_arrow', command]],
+    ['end', ctrlShift, ['down_arrow', commandShift]],
+    ['end', ctrl, ['down_arrow', command]],
+    ['end', ['shift'], ['right_arrow', commandShift]],
+    ['end', [], ['right_arrow', command]],
+  ])
+
+  // Trees: VS Code for macOS opens with Command+Down (Return renames), trashes
+  // with Command+Delete and opens to the side with Control+Return.
+  add(list, [
+    ['return_or_enter', [], ['down_arrow', command]],
+    ['keypad_enter', [], ['down_arrow', command]],
+    ['return_or_enter', ctrl, ['return_or_enter', control]],
+    ['f2', [], ['return_or_enter']],
+    ['delete_forward', [], ['delete_or_backspace', command]],
+    ['delete_forward', ['shift'], ['delete_or_backspace', commandOption]],
+  ])
 
   // Chords where VS Code for macOS uses Control, as Windows uses Ctrl.
   add([vscode], [
