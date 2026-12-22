@@ -58,6 +58,15 @@ function basic(keyCode, mandatory, to, conditions, description, optional) {
   return result
 }
 
+// On the Brazilian ABNT2 layout, macOS apps name punctuation keys by the
+// character they type, so a Windows shortcut can need a different physical key.
+var abnt2 = {
+  type: 'input_source_if',
+  input_sources: [
+    { input_source_id: '^com\\.apple\\.keylayout\\.Brazilian-ABNT2$' },
+  ],
+}
+
 // VS Code's editor and integrated terminal share one bundle identifier. The
 // focused element tells them apart:
 // - AXTextArea: the editor.
@@ -117,6 +126,37 @@ function addVisualStudioCode(manipulators, focusedRole) {
   var command = ['left_command']
   var commandShift = ['left_command', 'left_shift']
   var commandOption = ['left_command', 'left_option']
+
+  // ABNT2: these go first, ahead of the rules that assume a US layout.
+  add([vscode, abnt2], [
+    ['grave_accent_and_tilde', ctrl, ['open_bracket', controlShift]],
+    ['grave_accent_and_tilde', ctrlShift, ['quote', control]],
+    [
+      'grave_accent_and_tilde',
+      ['control', 'option', 'shift'],
+      ['quote', ['left_control', 'left_option']],
+    ],
+    ['open_bracket', ctrlShift, ['close_bracket', commandOption]],
+    ['close_bracket', ctrlShift, ['backslash', commandOption]],
+    ['backslash', ctrlShift, ['non_us_backslash', commandShift]],
+    ['non_us_pound', ctrlShift, ['non_us_backslash', commandShift]],
+    ['slash', ctrlShift, ['international1', commandShift]],
+    ['slash', ctrlAlt, ['international1', commandOption]],
+    ['page_up', ctrl, ['close_bracket', commandShift]],
+    ['page_down', ctrl, ['backslash', commandShift]],
+    ['open_bracket', ['left_option'], ['close_bracket', ['left_option']]],
+    ['close_bracket', ['left_option'], ['backslash', ['left_option']]],
+  ])
+  // In the terminal these chords stay shell control characters.
+  add(editor.concat([abnt2]), [
+    ['open_bracket', ctrl, ['close_bracket', command]],
+    ['close_bracket', ctrl, ['backslash', command]],
+    ['backslash', ctrl, ['non_us_backslash', command]],
+    ['non_us_pound', ctrl, ['non_us_backslash', command]],
+    ['slash', ctrl, ['international1', command]],
+    ['semicolon', ctrl, ['slash', command]],
+    ['semicolon', ctrlShift, ['slash', commandShift]],
+  ])
 
   // Terminal (and single-line inputs).
   add(terminal, [
@@ -558,6 +598,15 @@ function main() {
     basic(
       'delete_or_backspace',
       [],
+      [toKey('close_bracket', ['left_command'])],
+      finderItemConditions.concat([abnt2]),
+      'Backspace navigates back in Finder outside text editing (ABNT2).'
+    )
+  )
+  manipulators.push(
+    basic(
+      'delete_or_backspace',
+      [],
       [toKey('open_bracket', ['left_command'])],
       finderItemConditions,
       'Backspace navigates back in Finder outside text editing.'
@@ -615,6 +664,8 @@ function main() {
     basic('tab', ['option', 'shift'], [toKey('tab', ['left_command', 'left_shift'])], [remoteUnless], 'Alt+Shift+Tab switches applications backward.'),
     basic('tab', ['option'], [toKey('tab', ['left_command'])], [remoteUnless], 'Alt+Tab switches applications.'),
     basic('f4', ['option'], [toKey('w', ['left_command'])], [appUnless(remoteBundles.concat(browserBundles, finderBundles))], 'Alt+F4 closes the active window.'),
+    basic('left_arrow', ['option'], [toKey('close_bracket', ['left_command'])], [remoteUnless, abnt2], 'Alt+Left navigates back (ABNT2).'),
+    basic('right_arrow', ['option'], [toKey('backslash', ['left_command'])], [remoteUnless, abnt2], 'Alt+Right navigates forward (ABNT2).'),
     basic('left_arrow', ['option'], [toKey('open_bracket', ['left_command'])], [remoteUnless], 'Alt+Left navigates back.'),
     basic('right_arrow', ['option'], [toKey('close_bracket', ['left_command'])], [remoteUnless], 'Alt+Right navigates forward.')
   )
