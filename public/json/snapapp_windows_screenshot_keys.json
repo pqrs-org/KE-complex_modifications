@@ -1,0 +1,62 @@
+{
+    "title": "SnapApp: Windows screenshot keys on a Mac (Print Screen, Windows+Shift+S)",
+    "maintainers": ["founden-bot"],
+    "rules": [
+        {
+            "description": "Print Screen: drag over an area, then mark it up in SnapApp (opens the macOS screenshot bar if SnapApp is not installed)",
+            "manipulators": [
+                {
+                    "type": "basic",
+                    "from": {
+                        "key_code": "print_screen"
+                    },
+                    "to": [
+                        {
+                            "shell_command": "open 'snapapp://capture' || open -b com.apple.screenshot.launcher"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "description": "Windows+Shift+S (Command+Shift+S on a Mac): drag over an area, then mark it up in SnapApp. Takes over Save As or Duplicate in apps that use this shortcut",
+            "manipulators": [
+                {
+                    "type": "basic",
+                    "from": {
+                        "key_code": "s",
+                        "modifiers": {
+                            "mandatory": ["command", "shift"],
+                            "optional": ["caps_lock"]
+                        }
+                    },
+                    "to": [
+                        {
+                            "shell_command": "open 'snapapp://capture' || open -b com.apple.screenshot.launcher"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "description": "Shift+Print Screen: scroll through a page and get one tall picture in SnapApp (0.3.45 or later)",
+            "manipulators": [
+                {
+                    "type": "basic",
+                    "from": {
+                        "key_code": "print_screen",
+                        "modifiers": {
+                            "mandatory": ["shift"],
+                            "optional": ["caps_lock"]
+                        }
+                    },
+                    "to": [
+                        {
+                            "shell_command": "open 'snapapp://scroll'"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
